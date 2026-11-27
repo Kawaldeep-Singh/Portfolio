@@ -131,26 +131,18 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="bg-dot-pattern-dark relative flex min-h-screen items-center overflow-hidden bg-dark-bg pb-20 pt-28 text-dark-ink sm:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden bg-dark-bg pb-20 pt-28 text-dark-ink sm:pt-32"
     >
       <HeroCanvas />
 
-      {/* Premium multi-point ambient glows */}
+      {/* Subtle, refined ambient lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-16 h-[500px] w-[500px] rounded-full bg-brand/8 blur-[160px]"
+        className="pointer-events-none absolute -left-20 top-20 h-96 w-96 rounded-full bg-brand/8 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-1/3 h-[420px] w-[420px] rounded-full bg-brand/12 blur-[130px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-10 h-[350px] w-[350px] rounded-full bg-accent-amber/8 blur-[150px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1/4 left-1/4 h-64 w-64 rounded-full bg-accent-emerald/6 blur-[120px]"
+        className="pointer-events-none absolute -right-16 top-1/4 h-96 w-96 rounded-full bg-accent-amber/6 blur-[130px]"
       />
 
       <div className="relative z-10 mx-auto grid w-[88%] max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
