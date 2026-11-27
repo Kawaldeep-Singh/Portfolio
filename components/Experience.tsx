@@ -83,21 +83,21 @@ export function Experience() {
           </h2>
         </div>
 
-        <div className="timeline-wrapper relative pl-8 sm:pl-12">
+        <div className="timeline-wrapper relative pl-6 sm:pl-12">
           {/* Static background rail */}
           <div
             aria-hidden="true"
-            className="absolute bottom-2 left-3 top-2 w-[2px] bg-light-border sm:left-4"
+            className="absolute bottom-2 left-2 top-2 w-[2px] bg-light-border sm:left-4"
           />
           {/* Solid Emerald animated scroll rail */}
           <div
             ref={lineRef}
             aria-hidden="true"
             style={{ transform: reducedMotion ? "scaleY(1)" : undefined }}
-            className="absolute bottom-2 left-3 top-2 w-[2px] origin-top bg-brand shadow-brand-glow sm:left-4"
+            className="absolute bottom-2 left-2 top-2 w-[2px] origin-top bg-brand shadow-brand-glow sm:left-4"
           />
 
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {experiences.map((exp, idx) => {
               const style = COMPANY_ACCENTS[idx % COMPANY_ACCENTS.length];
               return (
@@ -108,45 +108,45 @@ export function Experience() {
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   data-cursor="hover"
-                  className={`timeline-item group relative rounded-3xl border border-light-border bg-light-surface p-6 shadow-card-soft transition-all duration-300 sm:p-8 ${style.hover}`}
+                  className={`timeline-item group relative rounded-2xl border border-light-border bg-light-surface p-4 shadow-card-soft transition-all duration-300 sm:rounded-3xl sm:p-8 ${style.hover}`}
                 >
                   {/* Timeline node */}
                   <span
                     aria-hidden="true"
-                    className={`absolute -left-[29px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-2 sm:-left-[41px] ${style.node}`}
+                    className={`absolute -left-[23px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 sm:-left-[41px] sm:top-8 sm:h-5 sm:w-5 ${style.node}`}
                   >
                     <span
-                      className={`h-2 w-2 rounded-full ${
+                      className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${
                         exp.current ? "bg-white" : "bg-brand"
                       }`}
                     />
                   </span>
 
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-light-border pb-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-light-border pb-3.5 sm:gap-4 sm:pb-4">
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="font-display text-xl font-bold text-light-ink sm:text-2xl">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        <h3 className="font-display text-lg font-bold text-light-ink sm:text-2xl">
                           {exp.role}
                         </h3>
                         {exp.current && (
-                          <span className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand">
+                          <span className="rounded-full border border-brand/30 bg-brand/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-brand sm:px-2.5 sm:text-[11px]">
                             Current
                           </span>
                         )}
                       </div>
-                      <p className={`flex items-center gap-2 text-sm font-semibold ${style.companyText}`}>
-                        <Building2 className="h-4 w-4" />
+                      <p className={`flex items-center gap-1.5 text-xs font-semibold sm:text-sm sm:gap-2 ${style.companyText}`}>
+                        <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                         {exp.company}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2.5 font-mono text-xs text-light-muted">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-light-border bg-light-bg px-3 py-1">
-                        <Calendar className="h-3.5 w-3.5 text-brand" />
+                    <div className="flex flex-wrap gap-2 font-mono text-[11px] text-light-muted sm:gap-2.5 sm:text-xs">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-light-border bg-light-bg px-2.5 py-0.5 sm:px-3 sm:py-1">
+                        <Calendar className="h-3 w-3 text-brand sm:h-3.5 sm:w-3.5" />
                         {exp.period}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-light-border bg-light-bg px-3 py-1">
-                        <MapPin className="h-3.5 w-3.5 text-brand" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-light-border bg-light-bg px-2.5 py-0.5 sm:px-3 sm:py-1">
+                        <MapPin className="h-3 w-3 text-brand sm:h-3.5 sm:w-3.5" />
                         {exp.location}
                       </span>
                     </div>

@@ -200,7 +200,7 @@ export function Contact() {
 
           {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-dark-border bg-dark-surface p-6 shadow-card-dark sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-dark-border bg-dark-surface p-4 shadow-card-dark sm:rounded-3xl sm:p-8 min-[400px]:p-6">
               <AnimatePresence mode="wait">
                 {submitState === "success" ? (
                   <motion.div

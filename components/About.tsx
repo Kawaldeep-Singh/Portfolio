@@ -148,7 +148,7 @@ export function About() {
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.5 }}
             data-cursor="hover"
-            className="rounded-3xl border border-light-border bg-light-surface p-6 shadow-card-soft transition-all duration-300 hover:border-brand/50 hover:shadow-brand-glow sm:p-7 lg:col-span-5"
+            className="rounded-3xl border border-light-border bg-light-surface p-5 shadow-card-soft transition-all duration-300 hover:border-brand/50 hover:shadow-brand-glow sm:p-7 lg:col-span-5"
           >
             {/* Portrait Image Frame */}
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-light-border bg-light-bg shadow-sm">
@@ -160,16 +160,16 @@ export function About() {
                 priority
                 className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
               />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-light-border/80 bg-light-surface/95 px-3.5 py-2.5 shadow-sm backdrop-blur-md">
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1.5 rounded-xl border border-light-border/80 bg-light-surface/95 px-3 py-2 shadow-sm backdrop-blur-md sm:bottom-3 sm:left-3 sm:right-3 sm:px-3.5 sm:py-2.5">
                 <div>
-                  <p className="font-display text-sm font-bold text-light-ink">
+                  <p className="font-display text-xs font-bold text-light-ink sm:text-sm">
                     {siteConfig.name}
                   </p>
-                  <p className="text-xs font-semibold text-brand">
+                  <p className="text-[11px] font-semibold text-brand sm:text-xs">
                     {siteConfig.role}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-light-border bg-light-bg px-2.5 py-1 text-[11px] font-semibold text-light-ink">
+                <span className="inline-flex items-center gap-1 rounded-full border border-light-border bg-light-bg px-2 py-0.5 text-[10px] font-semibold text-light-ink sm:px-2.5 sm:py-1 sm:text-[11px]">
                   <MapPin className="h-3 w-3 text-brand" />
                   {siteConfig.location}
                 </span>
@@ -235,7 +235,7 @@ export function About() {
             </motion.div>
 
             {/* 4 Animated Metric Cards */}
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               {STATS.map((stat, idx) => {
                 const Icon = stat.icon;
                 return (
@@ -247,23 +247,23 @@ export function About() {
                     transition={{ duration: 0.45, delay: idx * 0.06 }}
                     whileHover={reducedMotion ? undefined : { y: -4 }}
                     data-cursor="hover"
-                    className={`group rounded-2xl border border-light-border bg-light-surface p-5 shadow-card-soft transition-all duration-300 ${stat.hoverBorder} ${stat.hoverShadow}`}
+                    className={`group rounded-2xl border border-light-border bg-light-surface p-3.5 shadow-card-soft transition-all duration-300 sm:p-5 ${stat.hoverBorder} ${stat.hoverShadow}`}
                   >
                     <div
-                      className={`mb-3 flex h-9 w-9 items-center justify-center rounded-xl ${stat.iconBg} ${stat.iconText}`}
+                      className={`mb-2.5 flex h-8 w-8 items-center justify-center rounded-xl sm:mb-3 sm:h-9 sm:w-9 ${stat.iconBg} ${stat.iconText}`}
                     >
                       <Icon className="h-4 w-4" />
                     </div>
                     <p
-                      className="counter-num font-display font-mono text-3xl font-bold tabular-nums text-light-ink"
+                      className="counter-num font-display font-mono text-2xl font-bold tabular-nums text-light-ink sm:text-3xl"
                       data-target={stat.target}
                       data-suffix={stat.suffix}
                     >
                       {stat.target}
                       {stat.suffix}
                     </p>
-                    <p className="mt-1 text-xs font-bold text-light-ink">{stat.label}</p>
-                    <p className="text-[11px] text-light-muted">{stat.sublabel}</p>
+                    <p className="mt-1 text-[11px] font-bold text-light-ink sm:text-xs">{stat.label}</p>
+                    <p className="text-[10px] text-light-muted sm:text-[11px]">{stat.sublabel}</p>
                   </motion.div>
                 );
               })}

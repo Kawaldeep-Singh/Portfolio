@@ -28,7 +28,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <a
             href={siteConfig.socials.linkedin}
             target="_blank"

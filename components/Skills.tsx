@@ -173,8 +173,8 @@ export function Skills() {
         </div>
 
         {/* 6 Tabs Pill Buttons (Horizontal scroll on mobile) */}
-        <div className="mb-12 flex justify-center">
-          <div className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto rounded-full border border-dark-border bg-dark-surface p-1.5 shadow-card-dark backdrop-blur-xl">
+        <div className="mb-10 flex justify-center sm:mb-12">
+          <div className="no-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-dark-border bg-dark-surface px-2 py-1.5 shadow-card-dark backdrop-blur-xl sm:gap-2 sm:p-1.5">
             {techTabs.map((tab) => {
               const isActive = activeTab === tab.key;
 
@@ -183,7 +183,7 @@ export function Skills() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`relative min-h-11 cursor-pointer whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-bold transition-colors sm:text-sm ${
+                  className={`relative min-h-9 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold transition-colors sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm ${
                     isActive ? "text-white" : "text-dark-muted hover:text-dark-ink"
                   }`}
                 >
@@ -202,7 +202,7 @@ export function Skills() {
         </div>
 
         {/* Centered, Wrapping Tech Icon Grid */}
-        <div className="min-h-[260px]">
+        <div className="min-h-[220px] sm:min-h-[260px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -210,7 +210,7 @@ export function Skills() {
               animate={{ opacity: 1, y: 0 }}
               exit={reducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.3 }}
-              className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-4 sm:gap-6"
+              className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-3 sm:gap-6"
             >
               {currentItems.map((item, index) => {
                 const IconComponent = iconComponentMap[item.iconName] || MdStore;
@@ -246,17 +246,17 @@ export function Skills() {
                             transition: { duration: 0.2 },
                           }
                     }
-                    className={`group relative flex h-28 w-28 cursor-pointer select-none flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-surface p-3 shadow-card-dark backdrop-blur-xl transition-all duration-300 sm:h-32 sm:w-32 ${hoverClass}`}
+                    className={`group relative flex h-24 w-24 cursor-pointer select-none flex-col items-center justify-center rounded-2xl border border-dark-border bg-dark-surface p-2 shadow-card-dark backdrop-blur-xl transition-all duration-300 sm:h-32 sm:w-32 sm:p-3 ${hoverClass}`}
                   >
                     {/* Brand Icon */}
                     <div
-                      className={`mb-2 flex h-10 w-10 items-center justify-center transition-transform duration-300 group-hover:scale-110 sm:h-11 sm:w-11 ${iconColorClass}`}
+                      className={`mb-1.5 flex h-8 w-8 items-center justify-center transition-transform duration-300 group-hover:scale-110 sm:mb-2 sm:h-11 sm:w-11 ${iconColorClass}`}
                     >
-                      <IconComponent className="h-7 w-7 sm:h-8 sm:w-8" />
+                      <IconComponent className="h-6 w-6 sm:h-8 sm:w-8" />
                     </div>
 
                     {/* Label */}
-                    <span className="line-clamp-2 text-center text-[11px] font-semibold leading-tight text-dark-ink transition-colors group-hover:text-brand-bright sm:text-xs">
+                    <span className="line-clamp-2 text-center text-[10px] font-semibold leading-tight text-dark-ink transition-colors group-hover:text-brand-bright sm:text-xs">
                       {item.name}
                     </span>
                   </motion.div>

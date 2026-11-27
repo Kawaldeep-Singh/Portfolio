@@ -141,7 +141,7 @@ export function Navbar() {
             animate={{ opacity: 1, clipPath: "circle(150% at 92% 4%)" }}
             exit={{ opacity: 0, clipPath: "circle(0% at 92% 4%)" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-dark-bg/95 px-6 pb-10 pt-28 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto overscroll-contain bg-dark-bg/95 px-6 pb-8 pt-24 backdrop-blur-2xl md:hidden"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               {siteConfig.navLinks.map((item, idx) => (

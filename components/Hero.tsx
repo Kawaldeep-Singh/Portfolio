@@ -152,7 +152,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-dark-border bg-dark-surface px-3.5 py-1.5 text-xs font-medium text-dark-ink shadow-card-dark"
+            className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-dark-border bg-dark-surface px-3 py-1.5 text-xs font-medium text-dark-ink shadow-card-dark"
           >
             <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-brand/50">
               <Image
@@ -163,10 +163,10 @@ export function Hero() {
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span>Full Stack &amp; Team Lead</span>
-              <span className="text-dark-muted">•</span>
-              <span className="inline-flex items-center gap-1 text-accent-emerald font-semibold">
+              <span className="hidden sm:inline text-dark-muted">•</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-accent-emerald">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-emerald" />
                 Open for Freelance
               </span>
@@ -174,7 +174,7 @@ export function Hero() {
           </motion.div>
 
           <div className="space-y-4">
-            <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-dark-ink sm:text-6xl xl:text-7xl">
+            <h1 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-dark-ink min-[400px]:text-4xl sm:text-6xl xl:text-7xl break-words">
               <SplitText
                 text="Hi, I'm Kawaldeep Singh"
                 delay={0.2}
@@ -183,9 +183,9 @@ export function Hero() {
               />
             </h1>
 
-            <div className="flex min-h-[2.25rem] items-center gap-2.5 font-mono text-base font-semibold text-accent-amber sm:text-xl">
+            <div className="flex min-h-[2.25rem] items-center gap-2 font-mono text-sm font-semibold text-accent-amber sm:gap-2.5 sm:text-xl">
               <Terminal className="h-4 w-4 shrink-0 text-brand-bright" />
-              <span>{typedRole}</span>
+              <span className="truncate">{typedRole}</span>
               <span
                 aria-hidden="true"
                 className="inline-block h-5 w-[2px] animate-pulse bg-brand-bright"
@@ -197,7 +197,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.35 }}
-            className="max-w-xl text-base leading-relaxed text-dark-muted sm:text-lg"
+            className="max-w-xl text-sm leading-relaxed text-dark-muted sm:text-lg"
           >
             Building production-grade MERN &amp; Next.js platforms, React Native mobile apps,
             and resilient AWS + Docker cloud infrastructure. Available for full-time roles and selective freelance projects.
@@ -207,12 +207,12 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.48 }}
-            className="flex flex-wrap items-center gap-3.5 pt-1"
+            className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <MagneticButton
               href="#projects"
               onClick={() => scrollTo("#projects")}
-              className="gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-brand-glow transition hover:bg-brand-deep"
+              className="w-full justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-brand-glow transition hover:bg-brand-deep sm:w-auto"
             >
               <span>View Projects</span>
               <ArrowRight className="h-4 w-4" />
@@ -221,7 +221,7 @@ export function Hero() {
             <MagneticButton
               href={siteConfig.cvPath}
               download="Kawaldeep_Singh_CV.pdf"
-              className="gap-2 rounded-full border border-dark-border bg-dark-surface px-6 py-3.5 text-sm font-semibold text-dark-ink transition hover:border-brand hover:text-brand-bright"
+              className="w-full justify-center gap-2 rounded-full border border-dark-border bg-dark-surface px-6 py-3.5 text-sm font-semibold text-dark-ink transition hover:border-brand hover:text-brand-bright sm:w-auto"
             >
               <Download className="h-4 w-4 text-brand-bright" />
               <span>Download CV</span>
@@ -230,7 +230,7 @@ export function Hero() {
             <MagneticButton
               href="#services"
               onClick={() => scrollTo("#services")}
-              className="gap-2 rounded-full border border-accent-emerald/40 bg-accent-emerald/10 px-6 py-3.5 text-sm font-semibold text-accent-emerald transition hover:bg-accent-emerald hover:text-white"
+              className="w-full justify-center gap-2 rounded-full border border-accent-emerald/40 bg-accent-emerald/10 px-6 py-3.5 text-sm font-semibold text-accent-emerald transition hover:bg-accent-emerald hover:text-white sm:w-auto"
             >
               <span>Hire for Freelance</span>
             </MagneticButton>
@@ -256,12 +256,12 @@ export function Hero() {
                   ? undefined
                   : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
               }}
-              className="rounded-3xl border border-brand/40 bg-dark-surface/95 p-6 shadow-brand-glow backdrop-blur-xl transition-transform duration-200 ease-out sm:p-7"
+              className="rounded-3xl border border-brand/40 bg-dark-surface/95 p-5 shadow-brand-glow backdrop-blur-xl transition-transform duration-200 ease-out sm:p-7"
             >
               {/* Card Header */}
-              <div className="flex items-center justify-between border-b border-dark-border pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-brand/50 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dark-border pb-4">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-brand/50 shadow-sm sm:h-12 sm:w-12">
                     <Image
                       src={siteConfig.profileImage}
                       alt={siteConfig.name}
@@ -271,23 +271,23 @@ export function Hero() {
                     />
                   </div>
                   <div>
-                    <p className="font-display text-base font-bold text-dark-ink">
+                    <p className="font-display text-sm font-bold text-dark-ink sm:text-base">
                       {siteConfig.name}
                     </p>
-                    <p className="flex items-center gap-1 font-mono text-[11px] text-dark-muted">
+                    <p className="flex items-center gap-1 font-mono text-[10px] text-dark-muted sm:text-[11px]">
                       <MapPin className="h-3 w-3 text-brand-bright" />
                       {siteConfig.location}
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-emerald/40 bg-accent-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold text-accent-emerald">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-emerald/40 bg-accent-emerald/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-accent-emerald sm:px-3 sm:text-[11px]">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-emerald" />
                   FREELANCE READY
                 </span>
               </div>
 
               {/* Interactive Tabs */}
-              <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-dark-border bg-dark-bg p-1">
+              <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl border border-dark-border bg-dark-bg p-1 sm:mt-5 sm:gap-1.5">
                 {(Object.keys(SNAPSHOT_CONTENT) as SnapshotTab[]).map((tabKey) => {
                   const isActive = activeSnapshot === tabKey;
                   return (
@@ -295,7 +295,7 @@ export function Hero() {
                       key={tabKey}
                       type="button"
                       onClick={() => setActiveSnapshot(tabKey)}
-                      className={`rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
+                      className={`truncate rounded-lg px-1.5 py-2 text-[11px] font-semibold transition sm:px-2.5 sm:text-xs ${
                         isActive
                           ? "bg-brand text-white shadow-sm"
                           : "text-dark-muted hover:text-dark-ink"
@@ -308,14 +308,14 @@ export function Hero() {
               </div>
 
               {/* Tab Panel */}
-              <div className="mt-5 space-y-4">
+              <div className="mt-4 space-y-3 sm:mt-5 sm:space-y-4">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl ${currentSnapshot.badgeBg} ${currentSnapshot.badgeText}`}
+                    className={`flex h-8 w-8 items-center justify-center rounded-xl sm:h-9 sm:w-9 ${currentSnapshot.badgeBg} ${currentSnapshot.badgeText}`}
                   >
                     <SnapshotIcon className="h-4 w-4" />
                   </span>
-                  <h2 className="font-display text-base font-bold text-dark-ink">
+                  <h2 className="font-display text-sm font-bold text-dark-ink sm:text-base">
                     {currentSnapshot.title}
                   </h2>
                 </div>
@@ -336,7 +336,7 @@ export function Hero() {
                   {currentSnapshot.chips.map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-md border border-dark-border bg-dark-bg px-2.5 py-1 font-mono text-[11px] font-medium text-dark-ink"
+                      className="rounded border border-dark-border bg-dark-bg px-2 py-0.5 font-mono text-[10px] font-medium text-dark-ink sm:rounded-md sm:px-2.5 sm:py-1 sm:text-[11px]"
                     >
                       {chip}
                     </span>
@@ -345,18 +345,18 @@ export function Hero() {
               </div>
 
               {/* Quick Metrics Footer */}
-              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-dark-border pt-4 text-center">
-                <div className="rounded-xl bg-dark-bg py-2.5">
-                  <p className="font-display font-mono text-lg font-bold tabular-nums text-brand-bright">2+</p>
-                  <p className="text-[11px] font-medium text-dark-muted">Years Exp</p>
+              <div className="mt-5 grid grid-cols-3 gap-1.5 border-t border-dark-border pt-4 text-center sm:mt-6 sm:gap-2">
+                <div className="rounded-xl bg-dark-bg py-2 sm:py-2.5">
+                  <p className="font-display font-mono text-base font-bold tabular-nums text-brand-bright sm:text-lg">2+</p>
+                  <p className="text-[10px] font-medium text-dark-muted sm:text-[11px]">Years Exp</p>
                 </div>
-                <div className="rounded-xl bg-dark-bg py-2.5">
-                  <p className="font-display font-mono text-lg font-bold tabular-nums text-accent-amber">10+</p>
-                  <p className="text-[11px] font-medium text-dark-muted">Live Sites</p>
+                <div className="rounded-xl bg-dark-bg py-2 sm:py-2.5">
+                  <p className="font-display font-mono text-base font-bold tabular-nums text-accent-amber sm:text-lg">10+</p>
+                  <p className="text-[10px] font-medium text-dark-muted sm:text-[11px]">Live Sites</p>
                 </div>
-                <div className="rounded-xl bg-dark-bg py-2.5">
-                  <p className="font-display font-mono text-lg font-bold tabular-nums text-accent-emerald">AWS</p>
-                  <p className="text-[11px] font-medium text-dark-muted">Cloud Ops</p>
+                <div className="rounded-xl bg-dark-bg py-2 sm:py-2.5">
+                  <p className="font-display font-mono text-base font-bold tabular-nums text-accent-emerald sm:text-lg">AWS</p>
+                  <p className="text-[10px] font-medium text-dark-muted sm:text-[11px]">Cloud Ops</p>
                 </div>
               </div>
             </div>
