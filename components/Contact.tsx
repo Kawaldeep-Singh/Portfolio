@@ -221,7 +221,7 @@ export function Contact() {
                         <input
                           id="contact-name"
                           type="text"
-                          placeholder="John Doe"
+                          placeholder="Kawaldeep Singh"
                           {...register("name", {
                             required: "Name is required",
                             minLength: { value: 2, message: "Enter at least 2 characters" },
