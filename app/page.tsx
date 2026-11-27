@@ -8,7 +8,7 @@ import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
   return (
-    <main className="relative overflow-x-clip">
+    <main className="relative">
       <Hero />
       <About />
       <Skills />

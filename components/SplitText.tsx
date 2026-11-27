@@ -21,7 +21,7 @@ export function SplitText({
   className,
   delay = 0.2,
   highlightWords = [],
-  highlightClassName = "bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent",
+  highlightClassName = "text-brand-bright",
 }: SplitTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const reducedMotion = useReducedMotion();
@@ -62,7 +62,8 @@ export function SplitText({
     <span ref={containerRef} className={cn("inline-block", className)} aria-label={text}>
       {words.map((word, wordIdx) => {
         const cleanWord = word.replace(/[^a-zA-Z0-9]/g, "");
-        const isHighlighted = highlightWords.includes(cleanWord) || highlightWords.includes(word);
+        const isHighlighted =
+          highlightWords.includes(cleanWord) || highlightWords.includes(word);
 
         return (
           <span

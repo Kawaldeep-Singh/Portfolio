@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { siteConfig } from "@/data/site";
+import { BrandMark } from "@/components/BrandMark";
 
 /**
- * Fullscreen animated preloader with monogram reveal and 0–100% progress counter.
+ * Dark obsidian preloader with the "K" monogram, name reveal,
+ * and solid Emerald 0–100% progress bar.
  */
 export function Preloader() {
   const reducedMotion = useReducedMotion();
@@ -23,13 +25,12 @@ export function Preloader() {
     document.body.style.overflow = "hidden";
 
     const start = performance.now();
-    const duration = 1150;
+    const duration = 1000;
     let rafId = 0;
 
     const step = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - t, 3);
       const next = Math.round(eased * 100);
       setProgress(next);
@@ -40,7 +41,7 @@ export function Preloader() {
         setTimeout(() => {
           setVisible(false);
           document.body.style.overflow = "";
-        }, 220);
+        }, 200);
       }
     };
 
@@ -60,49 +61,45 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{
             y: "-100%",
-            transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
+            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-[#050505] text-white"
+          className="bg-dot-pattern-dark fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-dark-bg text-dark-ink"
           aria-label="Loading portfolio"
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(124,58,237,0.18),rgba(34,211,238,0.06)_45%,transparent_70%)]" />
-
           <div className="relative flex flex-col items-center gap-6 px-6 text-center">
             <motion.div
               initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-white/15 bg-white/5 shadow-[0_0_50px_rgba(124,58,237,0.35)] backdrop-blur-xl"
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="flex h-24 w-24 items-center justify-center rounded-2xl border border-dark-border bg-dark-surface shadow-brand-glow"
             >
-              <span className="bg-gradient-to-br from-violet-400 via-white to-cyan-300 bg-clip-text font-display text-3xl font-bold tracking-tight text-transparent">
-                {siteConfig.shortName}
-              </span>
+              <BrandMark size="lg" animated />
             </motion.div>
 
             <motion.div
               initial={{ y: 14, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="space-y-1"
+              transition={{ duration: 0.45, delay: 0.12 }}
+              className="space-y-1.5"
             >
-              <p className="font-display text-xl font-semibold tracking-wide text-white sm:text-2xl">
+              <p className="font-display text-2xl font-bold tracking-tight text-dark-ink sm:text-3xl">
                 {siteConfig.name}
               </p>
-              <p className="font-mono text-xs uppercase tracking-[0.28em] text-cyan-300/80">
+              <p className="font-mono text-xs uppercase tracking-[0.28em] text-brand-bright">
                 Full Stack Developer &bull; Team Lead
               </p>
             </motion.div>
 
-            <div className="w-56 space-y-2 sm:w-72">
-              <div className="h-[2px] w-full overflow-hidden rounded-full bg-white/10">
+            <div className="w-60 space-y-2 sm:w-72">
+              <div className="h-[3px] w-full overflow-hidden rounded-full bg-dark-border">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-[width] duration-75"
+                  className="h-full bg-brand transition-[width] duration-75"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
-                <span>INITIALIZING_ENV</span>
-                <span className="tabular-nums text-cyan-300">{progress}%</span>
+              <div className="flex items-center justify-between font-mono text-xs text-dark-muted">
+                <span>Initializing</span>
+                <span className="tabular-nums font-semibold text-brand-bright">{progress}%</span>
               </div>
             </div>
           </div>

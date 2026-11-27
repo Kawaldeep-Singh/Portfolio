@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -12,48 +11,45 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--bg-primary)",
-        surface: "var(--bg-surface)",
-        foreground: "var(--text-primary)",
-        muted: "var(--text-muted)",
-        accent: {
-          violet: "#7c3aed",
-          cyan: "#22d3ee",
-        },
+        brand: "#DF0E0E",
+        "brand-deep": "#B50707",
+        "brand-bright": "#DF0E0E",
+        "brand-tint": "#FFF8F8",
+        "accent-navy": "#0C31AC",
+        "accent-emerald": "#10B981",
+        "accent-amber": "#FFB300",
+        "dark-bg": "#0C1020",
+        "dark-surface": "#141A2E",
+        "dark-border": "#232B42",
+        "dark-ink": "#FFFFFF",
+        "dark-muted": "#94A3B8",
+        "light-bg": "#F6F8FB",
+        "light-surface": "#FFFFFF",
+        "light-border": "#E1E6EE",
+        "light-ink": "#0C1020",
+        "light-muted": "#757F95",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "monospace"],
       },
-      backgroundImage: {
-        "neon-gradient": "linear-gradient(135deg, #7c3aed 0%, #22d3ee 100%)",
-        "neon-radial":
-          "radial-gradient(circle at center, rgba(124, 58, 237, 0.22) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 72%)",
+      boxShadow: {
+        "brand-glow": "0 12px 32px rgba(223, 14, 14, 0.24)",
+        "brand-glow-lg": "0 20px 48px rgba(223, 14, 14, 0.3)",
+        "emerald-glow": "0 12px 32px rgba(16, 185, 129, 0.2)",
+        "amber-glow": "0 12px 32px rgba(255, 179, 0, 0.2)",
+        "navy-glow": "0 12px 32px rgba(12, 49, 172, 0.2)",
+        "card-soft": "0 6px 24px rgba(12, 16, 32, 0.06)",
+        "card-dark": "0 8px 30px rgba(0, 0, 0, 0.42)",
       },
       animation: {
         float: "float 6s ease-in-out infinite",
-        "spin-slow": "spin 18s linear infinite",
-        "pulse-glow": "pulseGlow 4s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
-        "marquee-reverse": "marqueeReverse 36s linear infinite",
       },
       keyframes: {
         float: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        pulseGlow: {
-          "0%, 100%": { opacity: "0.55" },
-          "50%": { opacity: "0.95" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        marqueeReverse: {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0%)" },
+          "50%": { transform: "translateY(-8px)" },
         },
       },
     },

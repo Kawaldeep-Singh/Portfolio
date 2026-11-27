@@ -9,20 +9,21 @@ export interface ProjectItem {
   githubUrl?: string;
   isLive: boolean;
   category: string;
+  group?: "proptech" | "telecom" | "enterprise" | "edtech";
   highlights: string[];
 }
 
 /**
- * Easy-to-edit project catalog.
- * Replace placeholder screenshots in /public/projects/ and update `liveUrl` / `githubUrl` as needed.
+ * Production project catalog for Kawaldeep Singh.
+ * Includes flagship platforms, enterprise telecom portals, and client web solutions.
  */
 export const projects: ProjectItem[] = [
   {
     id: "propertydekho247",
     title: "PropertyDekho247",
-    tagline: "Large-Scale Real Estate Platform",
+    tagline: "Large-Scale Real Estate Marketplace",
     description:
-      "End-to-end real estate marketplace engineered for high-volume property discovery, verified owner listings, RBAC dashboards, advanced MongoDB aggregation search, and scalable AWS cloud infrastructure.",
+      "End-to-end real estate marketplace engineered for high-volume property discovery, verified owner listings, multi-role RBAC dashboards, high-throughput MongoDB aggregation search, and scalable AWS cloud infrastructure.",
     image: "/projects/propertydekho247.png",
     techStack: [
       "React",
@@ -37,10 +38,83 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://propertydekho247.com",
     isLive: true,
     category: "PropTech / Full Stack",
+    group: "proptech",
     highlights: [
-      "SEO-optimized Next.js SSR/ISR property pages",
-      "Multi-role RBAC & CRM lead workflows",
-      "Zero-downtime Docker + GitHub Actions CI/CD on AWS",
+      "SEO-optimized Next.js SSR/ISR property pages & discovery filters",
+      "Multi-role RBAC dashboards & automated CRM lead workflows",
+      "Zero-downtime Docker + GitHub Actions CI/CD on AWS infrastructure",
+    ],
+  },
+  {
+    id: "amitel",
+    title: "Amitel",
+    tagline: "Internet Leased Line & Enterprise Connectivity",
+    description:
+      "Enterprise telecom portal providing symmetric internet bandwidth, multi-tier corporate leased line infrastructure, and real-time connectivity inquiry management across Delhi NCR.",
+    image: "/projects/amitel.png",
+    techStack: ["Next.js", "React", "Node.js", "Tailwind CSS", "REST APIs"],
+    liveUrl: "https://amitel.in",
+    isLive: true,
+    category: "Telecom / Enterprise",
+    group: "telecom",
+    highlights: [
+      "Fast SSR/SEO architecture for telecom leased line services",
+      "Multi-tier corporate bandwidth & enterprise inquiry pipelines",
+      "Real-time client support and network coverage routing",
+    ],
+  },
+  {
+    id: "whiteluxerealestate",
+    title: "White Luxe Real Estate",
+    tagline: "Luxury Property & Commercial Real Estate Advisory",
+    description:
+      "Premium real estate portal showcasing high-value residential, commercial, and retail property portfolios in Gurgaon with interactive floor plans and verified inquiry captures.",
+    image: "/projects/whiteluxerealestate.png",
+    techStack: ["Next.js", "React", "Node.js", "Tailwind CSS"],
+    liveUrl: "https://www.whiteluxerealestate.com",
+    isLive: true,
+    category: "PropTech / Luxury Real Estate",
+    group: "proptech",
+    highlights: [
+      "High-converting luxury property listings & floor plan previews",
+      "Instant buyer inquiry capture with automated notification triggers",
+      "Technical SEO optimization for high-ticket property searches",
+    ],
+  },
+  {
+    id: "telewire",
+    title: "Telewire",
+    tagline: "ISP Growth Solutions & Broadband Networks",
+    description:
+      "Scalable digital platform empowering Internet Service Providers with FTTH infrastructure deployment, NOC management integrations, and high-performance bandwidth scaling solutions.",
+    image: "/projects/telewire.png",
+    techStack: ["React", "Next.js", "Node.js", "Tailwind CSS"],
+    liveUrl: "https://telewire.in",
+    isLive: true,
+    category: "ISP & Broadband Networks",
+    group: "telecom",
+    highlights: [
+      "Modern responsive UI tailored for ISP operators & network partners",
+      "Bandwidth calculator and lead generation workflows",
+      "High-speed cloud-hosted infrastructure with 99.9% uptime",
+    ],
+  },
+  {
+    id: "hrcore",
+    title: "HR Core",
+    tagline: "Human Resources, HRMS & Payroll Solutions",
+    description:
+      "Enterprise HR solutions portal featuring automated payroll processing workflows, candidate lifecycle tracking, and corporate workforce management integrations.",
+    image: "/projects/hrcore.png",
+    techStack: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
+    liveUrl: "https://hrcore.in",
+    isLive: true,
+    category: "HRTech & Payroll",
+    group: "enterprise",
+    highlights: [
+      "Modular workforce management & client payroll pipeline",
+      "Automated lead & candidate inquiry routing",
+      "Role-based security and corporate consultation booking",
     ],
   },
   {
@@ -54,6 +128,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://turbandigitalstudio.com",
     isLive: true,
     category: "Agency & CMS",
+    group: "edtech",
     highlights: [
       "Custom CMS for services, case studies & blogs",
       "Automated lead capture and campaign tracking",
@@ -62,7 +137,7 @@ export const projects: ProjectItem[] = [
   {
     id: "gls-avenue-81",
     title: "GLS Avenue 81",
-    tagline: "Real Estate Builder & Project Platform",
+    tagline: "Real Estate Builder & Project Portal",
     description:
       "Dedicated builder and residential project portal built for fast search indexing, interactive floor/project listings, and streamlined buyer inquiry workflows.",
     image: "/projects/gls-avenue-81.png",
@@ -70,6 +145,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://glsavenue81.com",
     isLive: true,
     category: "Real Estate / SEO",
+    group: "proptech",
     highlights: [
       "SEO-first landing pages & structured metadata",
       "Instant inquiry capture with backend validation",
@@ -86,6 +162,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://speakfluent.in",
     isLive: true,
     category: "EdTech",
+    group: "edtech",
     highlights: [
       "Course modules with milestone & progress tracking",
       "JWT-based authentication & student dashboards",
@@ -94,7 +171,7 @@ export const projects: ProjectItem[] = [
   {
     id: "vastu-rentals",
     title: "Vastu Rentals",
-    tagline: "Property Rental & Listing Platform",
+    tagline: "Property Rental & Listing Marketplace",
     description:
       "Smart rental marketplace simplifying property discovery with multi-criteria search filters, landlord listing management, and responsive mobile-first UX.",
     image: "/projects/vastu-rentals.png",
@@ -102,6 +179,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://vasturentals.com",
     isLive: true,
     category: "Rental Marketplace",
+    group: "proptech",
     highlights: [
       "Dynamic price, locality & amenity filtering",
       "Owner listing management & inquiry routing",
@@ -118,6 +196,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://shreekrishnaheritage.vercel.app",
     isLive: true,
     category: "Real Estate / Vercel",
+    group: "proptech",
     highlights: [
       "Fast edge delivery via Vercel",
       "Project specs, location highlights & lead capture",
@@ -134,6 +213,7 @@ export const projects: ProjectItem[] = [
     liveUrl: "https://github.com/Kawaldeep-Singh",
     isLive: true,
     category: "Enterprise & Client Delivery",
+    group: "enterprise",
     highlights: [
       "Custom Laravel & React architectures",
       "Managed cPanel hosting, SSL & database tuning",

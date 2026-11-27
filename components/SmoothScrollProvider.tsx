@@ -14,7 +14,8 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
 });
 
 /**
- * Initializes Lenis smooth scrolling and synchronizes its RAF loop with GSAP ScrollTrigger.
+ * Initializes Lenis smooth scrolling, syncs it with GSAP ScrollTrigger,
+ * and refreshes ScrollTrigger automatically when document height changes.
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -23,13 +24,33 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     const { gsap, ScrollTrigger } = ensureGsapRegistered();
 
+    // Keep ScrollTrigger accurate after fonts, images, or dynamic sections settle
+    let refreshRaf = 0;
+    const scheduleRefresh = () => {
+      cancelAnimationFrame(refreshRaf);
+      refreshRaf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver.observe(document.body);
+    window.addEventListener("load", scheduleRefresh);
+
+    const lateRefreshTimer = setTimeout(scheduleRefresh, 1500);
+
     if (reducedMotion) {
       lenisRef.current = null;
-      return;
+      return () => {
+        cancelAnimationFrame(refreshRaf);
+        clearTimeout(lateRefreshTimer);
+        resizeObserver.disconnect();
+        window.removeEventListener("load", scheduleRefresh);
+      };
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.5,
@@ -46,6 +67,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      cancelAnimationFrame(refreshRaf);
+      clearTimeout(lateRefreshTimer);
+      resizeObserver.disconnect();
+      window.removeEventListener("load", scheduleRefresh);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;

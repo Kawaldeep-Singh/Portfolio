@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Cloud, Globe, Layers, Smartphone, Users, Workflow } from "lucide-react";
 import { services, type ServiceItem } from "@/data/services";
-import { ensureGsapRegistered } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { BrandMark } from "@/components/BrandMark";
 
 const ICON_MAP: Record<ServiceItem["icon"], React.ComponentType<{ className?: string }>> = {
   layers: Layers,
@@ -16,77 +16,94 @@ const ICON_MAP: Record<ServiceItem["icon"], React.ComponentType<{ className?: st
   users: Users,
 };
 
+const SERVICE_ACCENTS = [
+  {
+    iconBox: "border-brand/25 bg-brand/10 text-brand group-hover:bg-brand group-hover:text-white",
+    cardHover: "hover:border-brand/60 hover:shadow-brand-glow",
+  },
+  {
+    iconBox: "border-accent-emerald/25 bg-accent-emerald/10 text-accent-emerald group-hover:bg-accent-emerald group-hover:text-white",
+    cardHover: "hover:border-accent-emerald/60 hover:shadow-emerald-glow",
+  },
+  {
+    iconBox: "border-accent-amber/25 bg-accent-amber/10 text-accent-amber group-hover:bg-accent-amber group-hover:text-white",
+    cardHover: "hover:border-accent-amber/60 hover:shadow-amber-glow",
+  },
+  {
+    iconBox: "border-accent-navy/25 bg-accent-navy/10 text-accent-navy group-hover:bg-accent-navy group-hover:text-white",
+    cardHover: "hover:border-accent-navy/60 hover:shadow-navy-glow",
+  },
+  {
+    iconBox: "border-brand/25 bg-brand/10 text-brand group-hover:bg-brand group-hover:text-white",
+    cardHover: "hover:border-brand/60 hover:shadow-brand-glow",
+  },
+  {
+    iconBox: "border-accent-amber/25 bg-accent-amber/10 text-accent-amber group-hover:bg-accent-amber group-hover:text-white",
+    cardHover: "hover:border-accent-amber/60 hover:shadow-amber-glow",
+  },
+];
+
 /**
- * Services / What I Do grid with glassmorphism cards and GSAP scroll reveals.
+ * Section 6 (Light Mint-Ivory): Capabilities / Services grid aligned to `w-[88%] max-w-7xl mx-auto`
+ * with coordinated solid accent icon badges and hover glows.
  */
 export function Services() {
-  const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    const { gsap } = ensureGsapRegistered();
-
-    const ctx = gsap.context(() => {
-      gsap.from(".service-card", {
-        y: 36,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.09,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".services-grid",
-          start: "top 82%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
-    <section id="services" ref={sectionRef} className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <section
+      id="services"
+      className="bg-dot-pattern-light relative border-y border-light-border bg-light-bg py-20 text-light-ink sm:py-24"
+    >
+      <div className="mx-auto w-[88%] max-w-7xl">
+        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.28em] text-cyan-500 dark:text-cyan-400">
-              05 // Capabilities
-            </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
-              What I{" "}
-              <span className="bg-gradient-to-r from-violet-500 to-cyan-400 bg-clip-text text-transparent">
-                Deliver
-              </span>
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-light-border bg-light-surface px-3.5 py-1 shadow-sm">
+              <BrandMark size="sm" />
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand-deep">
+                05 // Capabilities
+              </p>
+            </div>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-light-ink sm:text-5xl">
+              What I <span className="text-brand">Deliver</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
+          <p className="max-w-md text-sm text-light-muted sm:text-base">
             End-to-end engineering, cloud DevOps, and technical leadership tailored for fast-moving product teams.
           </p>
         </div>
 
-        <div className="services-grid grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, idx) => {
             const Icon = ICON_MAP[service.icon];
+            const accent = SERVICE_ACCENTS[idx % SERVICE_ACCENTS.length];
             return (
               <motion.div
                 key={service.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 whileHover={reducedMotion ? undefined : { y: -6 }}
                 data-cursor="hover"
-                className="service-card group relative overflow-hidden rounded-3xl border border-black/10 bg-white/75 p-7 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/40 hover:shadow-[0_0_40px_rgba(34,211,238,0.14)] dark:border-white/10 dark:bg-white/[0.03]"
+                className={`group relative overflow-hidden rounded-3xl border border-light-border bg-light-surface p-7 shadow-card-soft transition-all duration-300 ${accent.cardHover}`}
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-600/20 to-cyan-500/20 text-cyan-500 transition-transform duration-300 group-hover:scale-110 dark:text-cyan-300">
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-2xl border transition-all duration-300 group-hover:scale-110 ${accent.iconBox}`}
+                  >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-xs text-zinc-400">0{idx + 1}</span>
+                  <span className="font-mono text-xs font-semibold text-light-muted">
+                    0{idx + 1}
+                  </span>
                 </div>
 
-                <h3 className="font-display text-xl font-bold text-zinc-950 dark:text-white">
+                <h3 className="font-display text-xl font-bold text-light-ink">
                   {service.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2.5 text-sm leading-relaxed text-light-muted">
                   {service.description}
                 </p>
 
@@ -94,7 +111,7 @@ export function Services() {
                   {service.highlights.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-black/10 bg-black/5 px-3 py-1 font-mono text-[11px] text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300"
+                      className="rounded-md border border-light-border bg-light-bg px-3 py-1 font-mono text-[11px] font-medium text-light-ink"
                     >
                       {tag}
                     </span>

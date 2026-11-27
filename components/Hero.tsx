@@ -3,17 +3,83 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Download, Sparkles, Terminal } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  CheckCircle2,
+  Cloud,
+  Code2,
+  Download,
+  MapPin,
+  Terminal,
+  Users,
+} from "lucide-react";
 import { HeroCanvas } from "@/components/canvas/HeroCanvas";
 import { SplitText } from "@/components/SplitText";
 import { MagneticButton } from "@/components/MagneticButton";
+import { BrandMark } from "@/components/BrandMark";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { siteConfig } from "@/data/site";
 
+type SnapshotTab = "stack" | "cloud" | "lead";
+
+const SNAPSHOT_CONTENT: Record<
+  SnapshotTab,
+  {
+    label: string;
+    title: string;
+    points: string[];
+    chips: string[];
+    badgeBg: string;
+    badgeText: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  stack: {
+    label: "Full Stack",
+    title: "MERN, Next.js & Laravel Systems",
+    points: [
+      "SEO-first Next.js SSR/ISR storefronts & portals",
+      "Secure Node.js / Express & Laravel REST/GraphQL APIs",
+      "Cross-platform React Native Android & iOS apps",
+    ],
+    chips: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB"],
+    badgeBg: "bg-brand/15",
+    badgeText: "text-brand-bright",
+    icon: Code2,
+  },
+  cloud: {
+    label: "AWS & DevOps",
+    title: "Production Cloud Infrastructure",
+    points: [
+      "EC2, S3, CloudFront, Lambda, Route 53 & ELB",
+      "Dockerized services & GitHub Actions CI/CD",
+      "Nginx reverse proxy, SSL & DNS hardening",
+    ],
+    chips: ["AWS", "Docker", "GitHub Actions", "Nginx", "Lambda"],
+    badgeBg: "bg-accent-amber/15",
+    badgeText: "text-accent-amber",
+    icon: Cloud,
+  },
+  lead: {
+    label: "Leadership",
+    title: "Architecture & Team Mentorship",
+    points: [
+      "Owned end-to-end delivery of PropertyDekho247",
+      "Structured code reviews & Git release workflows",
+      "Mentoring junior engineers & interns on best practices",
+    ],
+    chips: ["System Design", "RBAC", "Code Reviews", "Agile"],
+    badgeBg: "bg-accent-emerald/15",
+    badgeText: "text-accent-emerald",
+    icon: Users,
+  },
+};
+
 /**
- * Fullscreen 3D Hero section with interactive Three.js background, SplitText headline,
- * typewriter role rotation, magnetic CTAs, and 3D-tiltable framed profile portrait.
+ * Section 1 (Dark Obsidian): Hero with Three.js wireframe backdrop, SplitText headline,
+ * typewriter role rotation, magnetic CTAs, and interactive engineering overview card.
  */
 export function Hero() {
   const { scrollTo } = useSmoothScroll();
@@ -22,6 +88,7 @@ export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [typedRole, setTypedRole] = useState<string>(siteConfig.roles[0]);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [activeSnapshot, setActiveSnapshot] = useState<SnapshotTab>("stack");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -49,61 +116,80 @@ export function Hero() {
     return () => clearTimeout(timer);
   }, [isDeleting, reducedMotion, roleIndex, typedRole]);
 
-  const handlePhotoMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
-    const y = -((e.clientY - rect.top) / rect.height - 0.5) * 16;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const y = -((e.clientY - rect.top) / rect.height - 0.5) * 10;
     setTilt({ x: y, y: x });
   };
 
-  const resetPhotoTilt = () => setTilt({ x: 0, y: 0 });
+  const resetCardTilt = () => setTilt({ x: 0, y: 0 });
+  const currentSnapshot = SNAPSHOT_CONTENT[activeSnapshot];
+  const SnapshotIcon = currentSnapshot.icon;
 
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden pb-20 pt-28 sm:pt-32"
+      className="bg-dot-pattern-dark relative flex min-h-screen items-center overflow-hidden bg-dark-bg pb-20 pt-28 text-dark-ink sm:pt-32"
     >
       <HeroCanvas />
 
-      {/* Subtle atmospheric glow */}
+      {/* Premium multi-point ambient glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-24 h-96 w-96 rounded-full bg-violet-600/20 blur-[120px]"
+        className="pointer-events-none absolute -left-32 top-16 h-[500px] w-[500px] rounded-full bg-brand/8 blur-[160px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-12 h-96 w-96 rounded-full bg-cyan-500/15 blur-[130px]"
+        className="pointer-events-none absolute right-0 top-1/3 h-[420px] w-[420px] rounded-full bg-brand/12 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 bottom-10 h-[350px] w-[350px] rounded-full bg-accent-amber/8 blur-[150px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1/4 left-1/4 h-64 w-64 rounded-full bg-accent-emerald/6 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+      <div className="relative z-10 mx-auto grid w-[88%] max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left copy */}
         <div className="space-y-7 lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-zinc-800 backdrop-blur-md dark:border-white/15 dark:bg-white/5 dark:text-zinc-200"
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="inline-flex items-center gap-2.5 rounded-full border border-dark-border bg-dark-surface px-3.5 py-1.5 text-xs font-medium text-dark-ink shadow-card-dark"
           >
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Available for Senior Full Stack &amp; Team Lead Roles</span>
+            <div className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-brand/50">
+              <Image
+                src={siteConfig.profileImage}
+                alt={siteConfig.name}
+                width={24}
+                height={24}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+            <span>Available for Full Stack &amp; Team Lead Roles</span>
           </motion.div>
 
           <div className="space-y-4">
-            <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-zinc-950 dark:text-white sm:text-6xl xl:text-7xl">
+            <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-dark-ink sm:text-6xl xl:text-7xl">
               <SplitText
                 text="Hi, I'm Kawaldeep Singh"
-                delay={0.25}
+                delay={0.2}
                 highlightWords={["Kawaldeep", "Singh"]}
+                highlightClassName="text-brand-bright"
               />
             </h1>
 
-            <div className="flex min-h-[2.25rem] items-center gap-2.5 font-mono text-base font-medium text-zinc-700 dark:text-cyan-300 sm:text-xl">
-              <Terminal className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-400" />
+            <div className="flex min-h-[2.25rem] items-center gap-2.5 font-mono text-base font-semibold text-accent-amber sm:text-xl">
+              <Terminal className="h-4 w-4 shrink-0 text-brand-bright" />
               <span>{typedRole}</span>
               <span
                 aria-hidden="true"
-                className="inline-block h-5 w-[2px] animate-pulse bg-cyan-400"
+                className="inline-block h-5 w-[2px] animate-pulse bg-brand-bright"
               />
             </div>
           </div>
@@ -111,23 +197,23 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg"
+            transition={{ duration: 0.55, delay: 0.35 }}
+            className="max-w-xl text-base leading-relaxed text-dark-muted sm:text-lg"
           >
-            Building high-throughput MERN &amp; Next.js platforms, React Native mobile apps,
-            and resilient AWS + Docker production infrastructure from Gurgaon, India.
+            Building production-grade MERN &amp; Next.js platforms, React Native mobile apps,
+            and resilient AWS + Docker cloud infrastructure from Gurgaon, India.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.52 }}
+            transition={{ duration: 0.55, delay: 0.48 }}
             className="flex flex-wrap items-center gap-3.5 pt-1"
           >
             <MagneticButton
               href="#projects"
               onClick={() => scrollTo("#projects")}
-              className="gap-2 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(124,58,237,0.4)] transition hover:brightness-110"
+              className="gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-brand-glow transition hover:bg-brand-deep"
             >
               <span>View Projects</span>
               <ArrowRight className="h-4 w-4" />
@@ -136,71 +222,142 @@ export function Hero() {
             <MagneticButton
               href={siteConfig.cvPath}
               download="Kawaldeep_Singh_CV.pdf"
-              className="gap-2 rounded-full border border-black/15 bg-white/80 px-6 py-3.5 text-sm font-semibold text-zinc-900 backdrop-blur-md transition hover:border-cyan-400/60 dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="gap-2 rounded-full border border-dark-border bg-dark-surface px-6 py-3.5 text-sm font-semibold text-dark-ink transition hover:border-brand hover:text-brand-bright"
             >
-              <Download className="h-4 w-4 text-cyan-400" />
+              <Download className="h-4 w-4 text-brand-bright" />
               <span>Download CV</span>
             </MagneticButton>
 
             <MagneticButton
               href="#contact"
               onClick={() => scrollTo("#contact")}
-              className="gap-2 rounded-full border border-violet-500/35 bg-violet-500/10 px-6 py-3.5 text-sm font-semibold text-violet-700 transition hover:bg-violet-500/20 dark:text-violet-200"
+              className="gap-2 rounded-full border border-brand bg-transparent px-6 py-3.5 text-sm font-semibold text-brand-bright transition hover:bg-brand hover:text-white"
             >
               <span>Hire Me</span>
             </MagneticButton>
           </motion.div>
         </div>
 
-        {/* Right framed profile photo */}
+        {/* Right Interactive Engineering Overview Card */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.35 }}
-          className="flex justify-center lg:col-span-5 lg:justify-end"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.3 }}
+          className="lg:col-span-5"
         >
           <div
-            onMouseMove={handlePhotoMove}
-            onMouseLeave={resetPhotoTilt}
+            onMouseMove={handleCardMove}
+            onMouseLeave={resetCardTilt}
             data-cursor="hover"
-            className={`relative w-full max-w-[340px] sm:max-w-[380px] ${
-              reducedMotion ? "" : "animate-float"
-            }`}
             style={{ perspective: "1000px" }}
           >
             <div
-              className="relative rounded-[2rem] bg-gradient-to-br from-violet-500 via-fuchsia-500/60 to-cyan-400 p-[2px] shadow-[0_0_70px_rgba(124,58,237,0.32)] transition-transform duration-200 ease-out"
               style={{
-                transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                transform: reducedMotion
+                  ? undefined
+                  : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
               }}
+              className="rounded-3xl border border-brand/40 bg-dark-surface/95 p-6 shadow-brand-glow backdrop-blur-xl transition-transform duration-200 ease-out sm:p-7"
             >
-              <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-zinc-950">
-                <div className="relative aspect-[4/4.6] w-full">
-                  <Image
-                    src={siteConfig.profileImage}
-                    alt="Kawaldeep Singh — Full Stack Developer"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 340px, 380px"
-                    className="object-cover"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-75" />
-                </div>
-
-                {/* Floating badge inside card */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/15 bg-black/60 px-4 py-3 backdrop-blur-xl">
+              {/* Card Header */}
+              <div className="flex items-center justify-between border-b border-dark-border pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-brand/50 shadow-sm">
+                    <Image
+                      src={siteConfig.profileImage}
+                      alt={siteConfig.name}
+                      width={48}
+                      height={48}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
                   <div>
-                    <p className="font-display text-sm font-semibold text-white">
+                    <p className="font-display text-base font-bold text-dark-ink">
                       {siteConfig.name}
                     </p>
-                    <p className="font-mono text-[11px] text-cyan-300">
-                      MERN &bull; Next.js &bull; AWS
+                    <p className="flex items-center gap-1 font-mono text-[11px] text-dark-muted">
+                      <MapPin className="h-3 w-3 text-brand-bright" />
+                      {siteConfig.location}
                     </p>
                   </div>
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-mono text-[10px] font-medium text-emerald-300">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                    OPEN
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/35 bg-brand/15 px-3 py-1 font-mono text-[11px] font-semibold text-brand-bright">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
+                  OPEN
+                </span>
+              </div>
+
+              {/* Interactive Tabs */}
+              <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-dark-border bg-dark-bg p-1">
+                {(Object.keys(SNAPSHOT_CONTENT) as SnapshotTab[]).map((tabKey) => {
+                  const isActive = activeSnapshot === tabKey;
+                  return (
+                    <button
+                      key={tabKey}
+                      type="button"
+                      onClick={() => setActiveSnapshot(tabKey)}
+                      className={`rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
+                        isActive
+                          ? "bg-brand text-white shadow-sm"
+                          : "text-dark-muted hover:text-dark-ink"
+                      }`}
+                    >
+                      {SNAPSHOT_CONTENT[tabKey].label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Tab Panel */}
+              <div className="mt-5 space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl ${currentSnapshot.badgeBg} ${currentSnapshot.badgeText}`}
+                  >
+                    <SnapshotIcon className="h-4 w-4" />
                   </span>
+                  <h2 className="font-display text-base font-bold text-dark-ink">
+                    {currentSnapshot.title}
+                  </h2>
+                </div>
+
+                <ul className="space-y-2">
+                  {currentSnapshot.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-dark-muted sm:text-sm"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-bright" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {currentSnapshot.chips.map((chip) => (
+                    <span
+                      key={chip}
+                      className="rounded-md border border-dark-border bg-dark-bg px-2.5 py-1 font-mono text-[11px] font-medium text-dark-ink"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Quick Metrics Footer */}
+              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-dark-border pt-4 text-center">
+                <div className="rounded-xl bg-dark-bg py-2.5">
+                  <p className="font-display font-mono text-lg font-bold tabular-nums text-brand-bright">2+</p>
+                  <p className="text-[11px] font-medium text-dark-muted">Years Exp</p>
+                </div>
+                <div className="rounded-xl bg-dark-bg py-2.5">
+                  <p className="font-display font-mono text-lg font-bold tabular-nums text-accent-amber">10+</p>
+                  <p className="text-[11px] font-medium text-dark-muted">Live Sites</p>
+                </div>
+                <div className="rounded-xl bg-dark-bg py-2.5">
+                  <p className="font-display font-mono text-lg font-bold tabular-nums text-accent-emerald">AWS</p>
+                  <p className="text-[11px] font-medium text-dark-muted">Cloud Ops</p>
                 </div>
               </div>
             </div>
@@ -213,11 +370,11 @@ export function Hero() {
         type="button"
         onClick={() => scrollTo("#about")}
         aria-label="Scroll down to About section"
-        className="group absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-zinc-500 transition hover:text-cyan-400 dark:text-zinc-400"
+        className="group absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-dark-muted transition hover:text-brand-bright"
       >
         <span>Scroll</span>
-        <span className="flex h-9 w-6 items-start justify-center rounded-full border border-black/20 p-1.5 dark:border-white/20">
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-cyan-400" />
+        <span className="flex h-9 w-6 items-start justify-center rounded-full border border-dark-border bg-dark-surface p-1.5 transition-colors group-hover:border-brand">
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-brand-bright" />
         </span>
       </button>
     </section>

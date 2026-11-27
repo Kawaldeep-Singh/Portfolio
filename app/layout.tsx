@@ -29,10 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#050505" },
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-  ],
+  themeColor: "#0C1020",
   width: "device-width",
   initialScale: 1,
 };
@@ -61,13 +58,25 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteConfig.siteUrl,
     title: `${siteConfig.name} — Full Stack Developer & Team Lead`,
-    description: siteConfig.summary,
+    description:
+      "Full Stack Developer & Team Lead | MERN, Next.js, AWS, Docker | 10+ Live Platforms | Gurgaon, India. Hire me for your next project.",
     siteName: `${siteConfig.name} Portfolio`,
+    images: [
+      {
+        url: `${siteConfig.siteUrl}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — Full Stack Developer & Team Lead`,
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Full Stack Developer & Team Lead`,
-    description: siteConfig.summary,
+    description:
+      "Full Stack Developer & Team Lead | MERN, Next.js, AWS, Docker | 10+ Live Platforms | Gurgaon, India.",
+    images: [`${siteConfig.siteUrl}/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -110,10 +119,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased selection:bg-violet-500/30 selection:text-cyan-200">
+      <body className="min-h-screen bg-dark-bg font-sans text-dark-ink antialiased selection:bg-brand/25 selection:text-dark-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -124,7 +132,6 @@ export default function RootLayout({
             <Preloader />
             <Cursor />
             <ScrollProgress />
-            <div className="noise-overlay" aria-hidden="true" />
             <Navbar />
             {children}
             <Footer />

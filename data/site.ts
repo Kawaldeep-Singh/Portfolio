@@ -23,7 +23,7 @@ export const siteConfig = {
   summary:
     "Full Stack Developer & Team Lead with 2+ years of experience building, deploying, and maintaining production-grade web applications using the MERN Stack, Next.js, PHP/Laravel, AWS, Docker, and CI/CD. Experienced in end-to-end development, cloud deployment, performance optimization, and leading development teams.",
   education: {
-    degree: "B.Tech ECE (2020–2024)",
+    degree: "B.Tech ECE (2020-2024)",
     institution: "Guru Jambheshwar University of Science & Technology, Hisar",
   },
   navLinks: [

@@ -19,7 +19,7 @@ interface MagneticButtonProps {
 }
 
 /**
- * Magnetic hover wrapper for CTAs and interactive pills.
+ * Magnetic hover wrapper for CTAs and interactive buttons.
  */
 export function MagneticButton({
   children,
@@ -65,7 +65,7 @@ export function MagneticButton({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={style}
-        className="inline-block"
+        className={cn("inline-block", className?.includes("w-full") && "w-full")}
       >
         <a
           href={href}
@@ -88,7 +88,7 @@ export function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={style}
-      className="inline-block"
+      className={cn("inline-block", className?.includes("w-full") && "w-full")}
     >
       <button
         type={type}

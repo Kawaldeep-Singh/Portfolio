@@ -3,65 +3,55 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #f8fafc;
-  --bg-surface: rgba(255, 255, 255, 0.78);
-  --text-primary: #09090b;
-  --text-muted: #52525b;
-}
-
-html.dark {
-  --bg-primary: #050505;
-  --bg-surface: rgba(255, 255, 255, 0.03);
-  --text-primary: #fafafa;
-  --text-muted: #a1a1aa;
-}
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-html.light {
-  color-scheme: light;
+  --color-brand: #DF0E0E;
+  --color-brand-deep: #B50707;
+  --color-accent-navy: #0C31AC;
+  --color-accent-emerald: #10B981;
+  --color-accent-amber: #FFB300;
+  --color-dark-bg: #0C1020;
+  --color-dark-ink: #FFFFFF;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: #0C1020;
+  color: #FFFFFF;
+  overflow-x: clip;
 }
 
-/* Subtle film grain overlay */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+/* Subtle architectural dot patterns using solid SVG dots (amitel.in crimson & midnight tones) */
+.bg-dot-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23DF0E0E' fill-opacity='0.16'/%3E%3C/svg%3E");
 }
 
-/* Custom sleek scrollbar */
+.bg-dot-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%230C1020' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbars on horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Solid Crimson Red scrollbar matching amitel.in */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0C1020;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7c3aed, #22d3ee);
+  background-color: var(--color-brand);
   border-radius: 9999px;
 }
 
 /* Respect prefers-reduced-motion globally */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

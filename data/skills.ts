@@ -1,154 +1,88 @@
-export interface SkillItem {
+export type TechCategoryKey =
+  | "frontend"
+  | "backend"
+  | "databases"
+  | "aws"
+  | "devops"
+  | "tools";
+
+export type AccentToken = "crimson" | "emerald" | "amber" | "navy" | "white";
+
+export interface TechTab {
+  key: TechCategoryKey;
+  label: string;
+}
+
+export interface TechSkillItem {
   name: string;
+  iconName: string;
   level: number;
+  accent: AccentToken;
 }
 
-export interface SkillCategory {
-  id: string;
-  title: string;
-  subtitle: string;
-  accent: string;
-  skills: SkillItem[];
-}
-
-export const skillCategories: SkillCategory[] = [
-  {
-    id: "frontend",
-    title: "Frontend",
-    subtitle: "High-FPS UI, SSR & Mobile",
-    accent: "from-violet-500 to-cyan-400",
-    skills: [
-      { name: "React.js", level: 95 },
-      { name: "Next.js", level: 94 },
-      { name: "React Native", level: 86 },
-      { name: "Redux", level: 88 },
-      { name: "Tailwind CSS", level: 96 },
-      { name: "HTML5", level: 97 },
-      { name: "CSS3", level: 95 },
-      { name: "JavaScript (ES6+)", level: 95 },
-      { name: "TypeScript", level: 90 },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    subtitle: "Scalable APIs & Security",
-    accent: "from-cyan-400 to-violet-500",
-    skills: [
-      { name: "Node.js", level: 94 },
-      { name: "Express.js", level: 93 },
-      { name: "PHP", level: 84 },
-      { name: "Laravel", level: 85 },
-      { name: "REST APIs", level: 96 },
-      { name: "GraphQL", level: 82 },
-      { name: "RBAC Auth", level: 92 },
-    ],
-  },
-  {
-    id: "databases",
-    title: "Databases",
-    subtitle: "Modeling & Query Optimization",
-    accent: "from-violet-500 to-fuchsia-400",
-    skills: [
-      { name: "MongoDB", level: 94 },
-      { name: "MySQL", level: 88 },
-      { name: "DynamoDB", level: 80 },
-      { name: "Aggregation Pipelines", level: 91 },
-    ],
-  },
-  {
-    id: "aws",
-    title: "AWS & Cloud",
-    subtitle: "Production Cloud Architecture",
-    accent: "from-amber-400 to-cyan-400",
-    skills: [
-      { name: "EC2", level: 90 },
-      { name: "S3", level: 92 },
-      { name: "CloudFront", level: 87 },
-      { name: "CloudWatch", level: 85 },
-      { name: "Lambda", level: 84 },
-      { name: "Route 53", level: 88 },
-      { name: "ELB", level: 85 },
-      { name: "Target Groups", level: 84 },
-      { name: "Security Groups", level: 89 },
-    ],
-  },
-  {
-    id: "devops",
-    title: "DevOps",
-    subtitle: "Containers, CI/CD & Edge Routing",
-    accent: "from-cyan-400 to-emerald-400",
-    skills: [
-      { name: "Docker", level: 88 },
-      { name: "CI/CD", level: 90 },
-      { name: "GitHub Actions", level: 90 },
-      { name: "Nginx", level: 89 },
-      { name: "SSL", level: 92 },
-      { name: "DNS", level: 90 },
-      { name: "Production Deployment", level: 94 },
-    ],
-  },
-  {
-    id: "tools",
-    title: "Tools",
-    subtitle: "Workflow, QA & Server Ops",
-    accent: "from-indigo-400 to-cyan-400",
-    skills: [
-      { name: "Git", level: 95 },
-      { name: "GitHub", level: 95 },
-      { name: "Postman", level: 93 },
-      { name: "VS Code", level: 96 },
-      { name: "Jira", level: 87 },
-      { name: "cPanel", level: 90 },
-      { name: "FTP", level: 90 },
-    ],
-  },
+export const techTabs: TechTab[] = [
+  { key: "frontend", label: "Frontend" },
+  { key: "backend", label: "Backend" },
+  { key: "databases", label: "Databases" },
+  { key: "aws", label: "AWS & Cloud" },
+  { key: "devops", label: "DevOps" },
+  { key: "tools", label: "Tools" },
 ];
 
-export const marqueeSkills: string[] = [
-  "React.js",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "Express.js",
-  "MongoDB",
-  "Tailwind CSS",
-  "React Native",
-  "PHP / Laravel",
-  "MySQL",
-  "DynamoDB",
-  "AWS EC2",
-  "AWS S3",
-  "CloudFront",
-  "AWS Lambda",
-  "Route 53",
-  "Docker",
-  "GitHub Actions",
-  "Nginx",
-  "GraphQL",
-  "Redux",
-  "REST APIs",
-];
-
-export const sphereSkills: string[] = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "MongoDB",
-  "AWS",
-  "Docker",
-  "Express",
-  "Laravel",
-  "Tailwind",
-  "React Native",
-  "GraphQL",
-  "Nginx",
-  "CI/CD",
-  "MySQL",
-  "Lambda",
-  "S3",
-  "EC2",
-  "Redux",
-  "GitHub Actions",
-];
+export const techStackData: Record<TechCategoryKey, TechSkillItem[]> = {
+  frontend: [
+    { name: "React.js", iconName: "SiReact", level: 95, accent: "crimson" },
+    { name: "Next.js", iconName: "SiNextdotjs", level: 94, accent: "white" },
+    { name: "React Native", iconName: "TbBrandReactNative", level: 86, accent: "emerald" },
+    { name: "Redux", iconName: "SiRedux", level: 88, accent: "amber" },
+    { name: "Tailwind CSS", iconName: "SiTailwindcss", level: 96, accent: "emerald" },
+    { name: "HTML5", iconName: "SiHtml5", level: 97, accent: "crimson" },
+    { name: "CSS3", iconName: "FaCss3Alt", level: 95, accent: "navy" },
+    { name: "JavaScript (ES6+)", iconName: "SiJavascript", level: 95, accent: "amber" },
+    { name: "TypeScript", iconName: "SiTypescript", level: 90, accent: "white" },
+  ],
+  backend: [
+    { name: "Node.js", iconName: "SiNodedotjs", level: 94, accent: "emerald" },
+    { name: "Express.js", iconName: "SiExpress", level: 93, accent: "white" },
+    { name: "PHP", iconName: "SiPhp", level: 84, accent: "amber" },
+    { name: "Laravel", iconName: "SiLaravel", level: 85, accent: "crimson" },
+    { name: "REST APIs", iconName: "TbApi", level: 96, accent: "emerald" },
+    { name: "GraphQL", iconName: "SiGraphql", level: 82, accent: "crimson" },
+    { name: "RBAC Auth", iconName: "MdSecurity", level: 92, accent: "amber" },
+  ],
+  databases: [
+    { name: "MongoDB", iconName: "SiMongodb", level: 94, accent: "emerald" },
+    { name: "MySQL", iconName: "SiMysql", level: 88, accent: "amber" },
+    { name: "DynamoDB", iconName: "FaDatabase", level: 80, accent: "crimson" },
+    { name: "Aggregation Pipelines", iconName: "MdDataObject", level: 91, accent: "white" },
+  ],
+  aws: [
+    { name: "EC2", iconName: "FaAws", level: 90, accent: "amber" },
+    { name: "S3", iconName: "MdCloudQueue", level: 92, accent: "emerald" },
+    { name: "CloudFront", iconName: "MdPublic", level: 87, accent: "crimson" },
+    { name: "CloudWatch", iconName: "MdAnalytics", level: 85, accent: "amber" },
+    { name: "Lambda", iconName: "TbAutomation", level: 84, accent: "crimson" },
+    { name: "Route 53", iconName: "TbRoute", level: 88, accent: "emerald" },
+    { name: "ELB", iconName: "TbServer", level: 85, accent: "white" },
+    { name: "Target Groups", iconName: "MdHub", level: 84, accent: "emerald" },
+    { name: "Security Groups", iconName: "MdShield", level: 89, accent: "crimson" },
+  ],
+  devops: [
+    { name: "Docker", iconName: "SiDocker", level: 88, accent: "white" },
+    { name: "CI/CD", iconName: "TbAutomation", level: 90, accent: "emerald" },
+    { name: "GitHub Actions", iconName: "SiGithubactions", level: 90, accent: "amber" },
+    { name: "Nginx", iconName: "SiNginx", level: 89, accent: "emerald" },
+    { name: "SSL", iconName: "MdLock", level: 92, accent: "amber" },
+    { name: "DNS", iconName: "MdDns", level: 90, accent: "crimson" },
+    { name: "Production Deployment", iconName: "MdRocketLaunch", level: 94, accent: "crimson" },
+  ],
+  tools: [
+    { name: "Git", iconName: "SiGit", level: 95, accent: "crimson" },
+    { name: "GitHub", iconName: "SiGithub", level: 95, accent: "white" },
+    { name: "Postman", iconName: "SiPostman", level: 93, accent: "crimson" },
+    { name: "VS Code", iconName: "VscVscode", level: 96, accent: "emerald" },
+    { name: "Jira", iconName: "SiJira", level: 87, accent: "amber" },
+    { name: "cPanel", iconName: "SiCpanel", level: 90, accent: "crimson" },
+    { name: "FTP", iconName: "MdFolderShared", level: 90, accent: "emerald" },
+  ],
+};

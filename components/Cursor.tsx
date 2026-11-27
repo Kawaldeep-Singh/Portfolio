@@ -4,8 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
- * Custom dot + trailing ring cursor for fine-pointer devices.
- * Expands and accents on interactive links, buttons, and `[data-cursor="hover"]` targets.
+ * Custom solid Emerald dot + trailing ring cursor for fine-pointer devices.
  */
 export function Cursor() {
   const dotRef = useRef<HTMLDivElement>(null);
@@ -86,7 +85,7 @@ export function Cursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[9999] -ml-1.5 -mt-1.5 h-3 w-3 rounded-full bg-cyan-400 mix-blend-difference transition-opacity duration-200 ${
+        className={`pointer-events-none fixed left-0 top-0 z-[9999] -ml-1.5 -mt-1.5 h-3 w-3 rounded-full bg-brand-bright transition-opacity duration-200 ${
           hidden ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -97,8 +96,8 @@ export function Cursor() {
           hidden ? "opacity-0" : "opacity-100"
         } ${
           hovering
-            ? "-ml-7 -mt-7 h-14 w-14 border-cyan-400/80 bg-violet-500/15 backdrop-blur-[1px]"
-            : "-ml-4 -mt-4 h-8 w-8 border-violet-400/60 bg-transparent"
+            ? "-ml-7 -mt-7 h-14 w-14 border-brand-bright bg-brand/10 backdrop-blur-[1px]"
+            : "-ml-4 -mt-4 h-8 w-8 border-brand/60 bg-transparent"
         }`}
       />
     </>

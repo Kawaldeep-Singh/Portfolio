@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 /**
- * Top neon gradient reading-progress indicator synced to page scroll.
+ * Top solid Emerald scroll progress indicator.
  */
 export function ScrollProgress() {
   const [progress, setProgress] = useState(0);
@@ -36,7 +36,7 @@ export function ScrollProgress() {
       className="pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[3px] bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-violet-500 via-fuchsia-400 to-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-[width] duration-75"
+        className="h-full bg-brand shadow-brand-glow transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>

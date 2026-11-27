@@ -15,7 +15,7 @@ export const experiences: ExperienceItem[] = [
     id: "bridgexcel",
     company: "Bridgexcel Innovations Pvt. Ltd.",
     role: "Full Stack Developer",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 - Present",
     location: "Gurgaon",
     current: true,
     summary:
@@ -31,7 +31,7 @@ export const experiences: ExperienceItem[] = [
     id: "propfuture",
     company: "PropFuture AI Technologies Pvt. Ltd.",
     role: "Full Stack Developer",
-    period: "July 2024 – July 2026",
+    period: "July 2024 - July 2026",
     location: "Gurgaon",
     summary:
       "Led end-to-end engineering, mobile expansion, cloud infrastructure, and developer mentorship for PropertyDekho247 and companion web platforms.",
@@ -59,7 +59,7 @@ export const experiences: ExperienceItem[] = [
     id: "ri-websoft",
     company: "RI Websoft Pvt. Ltd.",
     role: "Full Stack Developer Intern",
-    period: "Jan 2024 – Jun 2024",
+    period: "Jan 2024 - Jun 2024",
     location: "India",
     summary:
       "Contributed to production MERN web applications, API integrations, quality assurance, and collaborative Git delivery workflows.",
