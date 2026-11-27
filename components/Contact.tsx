@@ -20,6 +20,7 @@ import { BrandMark } from "@/components/BrandMark";
 interface ContactFormValues {
   name: string;
   email: string;
+  phone: string;
   message: string;
 }
 
@@ -49,19 +50,25 @@ export function Contact() {
         body: JSON.stringify(values),
       });
 
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = (await res.json()) as { ok?: boolean; error?: string };
+      } catch {
+        // non-json response
+      }
 
       if (!res.ok || !data.ok) {
         setSubmitState("error");
-        setServerError(data.error || "Failed to send message. Please email directly.");
+        setServerError(data.error || `Failed to deliver message (${res.status}). Please try again.`);
         return;
       }
 
       setSubmitState("success");
       reset();
-    } catch {
+    } catch (err: unknown) {
       setSubmitState("error");
-      setServerError("Network error while sending message. Please try again.");
+      const msg = err instanceof Error ? err.message : "Network error";
+      setServerError(`Connection error: ${msg}. Please ensure your page is loaded from http://localhost:3000.`);
     }
   };
 
@@ -215,12 +222,14 @@ export function Contact() {
                     className="space-y-5"
                   >
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      {/* Name */}
                       <div className="space-y-1.5">
                         <label
                           htmlFor="contact-name"
-                          className="block font-mono text-xs uppercase tracking-wider text-dark-muted"
+                          className="flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-dark-muted"
                         >
-                          Your Name
+                          <span>Your Name</span>
+                          <span className="text-brand font-bold">*</span>
                         </label>
                         <input
                           id="contact-name"
@@ -237,12 +246,41 @@ export function Contact() {
                         )}
                       </div>
 
+                      {/* Phone Number */}
                       <div className="space-y-1.5">
                         <label
-                          htmlFor="contact-email"
-                          className="block font-mono text-xs uppercase tracking-wider text-dark-muted"
+                          htmlFor="contact-phone"
+                          className="flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-dark-muted"
                         >
-                          Email Address
+                          <span>Phone Number</span>
+                          <span className="text-brand font-bold">*</span>
+                        </label>
+                        <input
+                          id="contact-phone"
+                          type="tel"
+                          placeholder="+91 90536 08395"
+                          {...register("phone", {
+                            required: "Phone number is required",
+                            pattern: {
+                              value: /^[0-9+\-\s()]{8,20}$/,
+                              message: "Enter a valid phone number (at least 8 digits)",
+                            },
+                          })}
+                          className="w-full rounded-xl border border-dark-border bg-dark-bg px-4 py-3 text-sm text-dark-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/25"
+                        />
+                        {errors.phone && (
+                          <p className="text-xs text-brand">{errors.phone.message}</p>
+                        )}
+                      </div>
+
+                      {/* Email Address */}
+                      <div className="space-y-1.5 sm:col-span-2">
+                        <label
+                          htmlFor="contact-email"
+                          className="flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-dark-muted"
+                        >
+                          <span>Email Address</span>
+                          <span className="text-brand font-bold">*</span>
                         </label>
                         <input
                           id="contact-email"
@@ -263,19 +301,21 @@ export function Contact() {
                       </div>
                     </div>
 
+                    {/* Message / Project Details */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="contact-message"
-                        className="block font-mono text-xs uppercase tracking-wider text-dark-muted"
+                        className="flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-dark-muted"
                       >
-                        Project Details
+                        <span>Project Details</span>
+                        <span className="text-brand font-bold">*</span>
                       </label>
                       <textarea
                         id="contact-message"
                         rows={5}
                         placeholder="Tell me about your product, timeline, or role..."
                         {...register("message", {
-                          required: "Message is required",
+                          required: "Project details are required",
                           minLength: { value: 10, message: "Please write at least 10 characters" },
                         })}
                         className="w-full resize-none rounded-xl border border-dark-border bg-dark-bg px-4 py-3 text-sm text-dark-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/25"
