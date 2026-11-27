@@ -163,7 +163,14 @@ export function Hero() {
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <span>Available for Full Stack &amp; Team Lead Roles</span>
+            <div className="flex items-center gap-1.5">
+              <span>Full Stack &amp; Team Lead</span>
+              <span className="text-dark-muted">•</span>
+              <span className="inline-flex items-center gap-1 text-accent-emerald font-semibold">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-emerald" />
+                Open for Freelance
+              </span>
+            </div>
           </motion.div>
 
           <div className="space-y-4">
@@ -193,7 +200,7 @@ export function Hero() {
             className="max-w-xl text-base leading-relaxed text-dark-muted sm:text-lg"
           >
             Building production-grade MERN &amp; Next.js platforms, React Native mobile apps,
-            and resilient AWS + Docker cloud infrastructure from Gurgaon, India.
+            and resilient AWS + Docker cloud infrastructure. Available for full-time roles and selective freelance projects.
           </motion.p>
 
           <motion.div
@@ -221,11 +228,11 @@ export function Hero() {
             </MagneticButton>
 
             <MagneticButton
-              href="#contact"
-              onClick={() => scrollTo("#contact")}
-              className="gap-2 rounded-full border border-brand bg-transparent px-6 py-3.5 text-sm font-semibold text-brand-bright transition hover:bg-brand hover:text-white"
+              href="#services"
+              onClick={() => scrollTo("#services")}
+              className="gap-2 rounded-full border border-accent-emerald/40 bg-accent-emerald/10 px-6 py-3.5 text-sm font-semibold text-accent-emerald transition hover:bg-accent-emerald hover:text-white"
             >
-              <span>Hire Me</span>
+              <span>Hire for Freelance</span>
             </MagneticButton>
           </motion.div>
         </div>
@@ -273,9 +280,9 @@ export function Hero() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/35 bg-brand/15 px-3 py-1 font-mono text-[11px] font-semibold text-brand-bright">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-bright" />
-                  OPEN
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-emerald/40 bg-accent-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold text-accent-emerald">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-emerald" />
+                  FREELANCE READY
                 </span>
               </div>
 

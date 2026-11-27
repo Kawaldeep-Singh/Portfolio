@@ -15,10 +15,10 @@ export const siteConfig = {
   },
   roles: [
     "Full Stack Developer",
-    "MERN Stack Expert",
-    "Next.js Specialist",
-    "Team Lead",
-    "AWS & DevOps",
+    "Freelance Software Engineer",
+    "MERN & Next.js Specialist",
+    "Mobile App & CRM Builder",
+    "Team Lead & DevOps",
   ],
   summary:
     "Full Stack Developer & Team Lead with 2+ years of experience building, deploying, and maintaining production-grade web applications using the MERN Stack, Next.js, PHP/Laravel, AWS, Docker, and CI/CD. Experienced in end-to-end development, cloud deployment, performance optimization, and leading development teams.",

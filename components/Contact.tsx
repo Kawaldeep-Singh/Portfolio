@@ -28,16 +28,37 @@ interface ContactFormValues {
  * Section 7 (Dark Obsidian): Contact section aligned to `w-[88%] max-w-7xl mx-auto`
  * with multi-accent contact cards and React Hook Form + Resend submission.
  */
+const FREELANCE_SERVICES = [
+  "Custom Website",
+  "Mobile App (iOS/Android)",
+  "Custom CRM & Admin",
+  "Business Automation",
+  "WhatsApp API Integration",
+  "Cloud & DevOps",
+];
+
 export function Contact() {
   const [submitState, setSubmitState] = useState<"idle" | "success" | "error">("idle");
   const [serverError, setServerError] = useState<string>("");
+  const [selectedService, setSelectedService] = useState<string>("");
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormValues>();
+
+  const handleSelectService = (service: string) => {
+    setSelectedService(service);
+    const currentMsg = watch("message") || "";
+    const prefix = `[Project Type: ${service}]\n`;
+    if (!currentMsg.includes(prefix)) {
+      setValue("message", `${prefix}${currentMsg.replace(/^\[Project Type: [^\]]+\]\n?/, "")}`);
+    }
+  };
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState("idle");
@@ -298,6 +319,29 @@ export function Contact() {
                         {errors.email && (
                           <p className="text-xs text-brand">{errors.email.message}</p>
                         )}
+                      </div>
+                    </div>
+
+                    {/* Quick Freelance Project Type Selector */}
+                    <div className="space-y-2">
+                      <p className="font-mono text-xs uppercase tracking-wider text-dark-muted">
+                        Select Project Type (Optional)
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {FREELANCE_SERVICES.map((s) => (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => handleSelectService(s)}
+                            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                              selectedService === s
+                                ? "border-brand bg-brand text-white shadow-brand-glow"
+                                : "border-dark-border bg-dark-bg text-dark-muted hover:border-brand/40 hover:text-dark-ink"
+                            }`}
+                          >
+                            {s}
+                          </button>
+                        ))}
                       </div>
                     </div>
 
