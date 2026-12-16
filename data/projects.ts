@@ -46,6 +46,20 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    id: "turban-digital-studio",
+    title: "Turban Digital Studio",
+    tagline: "Digital Marketing & Automation, Gurgaon",
+    description:
+      "Full-stack platform for a digital marketing and automation agency in Gurgaon, with content management, 18 service listings, and lead capture through free-call and growth plan enquiries.",
+    image: "/projects/shots/turban-digital-studio-2026-12.jpg",
+    techStack: ["Next.js", "React", "Node.js", "MongoDB"],
+    liveUrl: "https://www.turbandigitalstudio.in",
+    isLive: true,
+    category: "Digital Marketing Agency",
+    group: "enterprise",
+    highlights: ["Content management for services", "Lead capture and call booking"],
+  },
+  {
     id: "amitel",
     title: "Amitel",
     tagline: "Internet Leased Line & Enterprise Connectivity",
@@ -116,20 +130,6 @@ export const projects: ProjectItem[] = [
       "Automated lead & candidate inquiry routing",
       "Role-based security and corporate consultation booking",
     ],
-  },
-  {
-    id: "turban-digital-studio",
-    title: "Turban Digital Studio",
-    tagline: "Digital Marketing Agency, Gurgaon",
-    description:
-      "Website for a Gurgaon digital marketing agency, presenting its SEO, paid ads, web and app development services, with pricing, team pages and a growth plan enquiry flow.",
-    image: "/projects/shots/turban-digital-studio.jpg",
-    techStack: ["Next.js", "React", "Node.js", "MongoDB"],
-    liveUrl: "https://www.turbandigitalstudio.in",
-    isLive: true,
-    category: "Digital Marketing Agency",
-    group: "enterprise",
-    highlights: ["Service, pricing and team pages", "Growth plan enquiry flow"],
   },
   {
     id: "leadsgrow",

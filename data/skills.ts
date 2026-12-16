@@ -11,11 +11,11 @@ export const skillLayers: SkillLayer[] = [
   },
   {
     label: "Backend",
-    items: ["Node.js", "Express.js", "PHP", "Laravel", "REST APIs", "GraphQL", "RBAC Auth"],
+    items: ["Node.js", "Express.js", "PHP", "Laravel", "REST APIs", "GraphQL", "Authentication & RBAC", "API Integrations"],
   },
   {
     label: "Databases",
-    items: ["MongoDB", "MySQL", "DynamoDB", "Aggregation Pipelines"],
+    items: ["MongoDB", "MySQL", "DynamoDB", "Database Design", "Aggregation Pipelines"],
   },
   {
     label: "AWS & Cloud",
@@ -23,10 +23,10 @@ export const skillLayers: SkillLayer[] = [
   },
   {
     label: "DevOps",
-    items: ["Docker", "CI/CD", "GitHub Actions", "Nginx", "SSL", "DNS", "Production Deployment"],
+    items: ["Docker", "CI/CD", "GitHub Actions", "Nginx", "SSL", "DNS Management", "Workflow Automation"],
   },
   {
-    label: "Tools",
-    items: ["Git", "GitHub", "Postman", "VS Code", "Jira", "cPanel", "FTP"],
+    label: "Hosting & Tools",
+    items: ["Git", "GitHub", "Postman", "VS Code", "Jira", "cPanel", "FTP", "Shared Hosting", "Domain Management"],
   },
 ];

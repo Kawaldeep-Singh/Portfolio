@@ -32,8 +32,8 @@ export function Hero() {
           className="mt-6 flex flex-col gap-7 md:mt-8 md:flex-row md:items-end md:justify-between md:gap-12"
         >
           <p className="max-w-[34rem] text-lead text-ink-soft">
-            Full stack developer and team lead in Gurgaon. I build web platforms and mobile apps,
-            and run the cloud they live on.
+            Full stack developer and team lead in Gurgaon with {siteConfig.yearsOfExperience}+ years of
+            experience. I build web platforms and mobile apps, and run the cloud they live on.
           </p>
           <div className="flex flex-wrap gap-3 md:shrink-0 md:flex-nowrap">
             <a

@@ -5,7 +5,11 @@ import { siteConfig } from "@/data/site";
 import { RevealImage, ScrubText, Settle } from "@/components/Motion";
 
 const FACTS = [
-  { term: "Education", detail: `${siteConfig.education.degree}, ${siteConfig.education.institution}` },
+  {
+    term: "Education",
+    detail: `${siteConfig.education.degree}, ${siteConfig.education.period}. ${siteConfig.education.institution}`,
+  },
+  { term: "Coursework", detail: siteConfig.education.coursework },
   { term: "Leadership", detail: "Code reviews, release workflow, and mentoring junior developers and interns" },
   { term: "Open to", detail: "Full-time roles and selected freelance projects" },
 ];
@@ -32,7 +36,7 @@ export function About() {
           <div className="flex flex-col justify-end md:col-span-8 lg:col-span-7 lg:col-start-6">
             <Settle>
               <p className="text-lead text-ink-soft">
-                In a little over two years I have shipped more than ten platforms across three
+                In {siteConfig.yearsOfExperience}+ years I have shipped more than ten platforms across three
                 companies, mostly with the MERN stack, Next.js and Laravel. The largest is
                 PropertyDekho247, a real estate marketplace whose web platform, Android and iOS
                 apps and AWS infrastructure I led end to end.

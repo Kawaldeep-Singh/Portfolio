@@ -1,8 +1,16 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import {
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -142,4 +150,25 @@ export function ScrubText({ text, className }: { text: string; className?: strin
       ))}
     </p>
   );
+}
+
+/** Number that counts up to its value the first time it is seen. */
+export function CountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!seen || reduced) return;
+    const controls = animate(0, value, {
+      duration: 1.6,
+      ease: EASE,
+      onUpdate: (v) => {
+        if (ref.current) ref.current.textContent = v.toFixed(decimals);
+      },
+    });
+    return () => controls.stop();
+  }, [seen, reduced, value, decimals]);
+
+  return <span ref={ref}>{value.toFixed(decimals)}</span>;
 }

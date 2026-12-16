@@ -2,6 +2,8 @@ export const siteConfig = {
   name: "Kawaldeep Singh",
   shortName: "KS",
   role: "Full Stack Developer & Team Lead",
+  /** Shown as "3.5+ years" in the hero, About and Experience sections. */
+  yearsOfExperience: 3.5,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://kawaldeepsingh.dev",
   email: "kawaldeep8395@gmail.com",
   phone: "+91 9053608395",
@@ -23,9 +25,12 @@ export const siteConfig = {
     "Team Lead & DevOps",
   ],
   summary:
-    "Full Stack Developer & Team Lead with 2+ years of experience building, deploying, and maintaining production-grade web applications using the MERN Stack, Next.js, PHP/Laravel, AWS, Docker, and CI/CD. Experienced in end-to-end development, cloud deployment, performance optimization, and leading development teams.",
+    "Full Stack Developer & Team Lead with 3.5+ years of experience building, deploying, and maintaining production-grade web applications using the MERN Stack, Next.js, PHP/Laravel, AWS, Docker, and CI/CD. Experienced in end-to-end development, cloud deployment, performance optimization, and leading development teams.",
   education: {
-    degree: "B.Tech ECE (2020-2024)",
+    degree: "B.Tech, Electronics & Communication Engineering",
+    period: "2020 – 2024",
+    coursework:
+      "Data Structures & Algorithms, DBMS, Computer Networks, Operating Systems, Software Engineering",
     institution: "Guru Jambheshwar University of Science & Technology, Hisar",
   },
   navLinks: [
