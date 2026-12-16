@@ -1,35 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { Cursor } from "@/components/Cursor";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Preloader } from "@/components/Preloader";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0C1020",
+  themeColor: "#E6EBE9",
   width: "device-width",
   initialScale: 1,
 };
@@ -61,22 +46,12 @@ export const metadata: Metadata = {
     description:
       "Full Stack Developer & Team Lead | MERN, Next.js, AWS, Docker | 10+ Live Platforms | Gurgaon, India. Hire me for your next project.",
     siteName: `${siteConfig.name} Portfolio`,
-    images: [
-      {
-        url: `${siteConfig.siteUrl}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} — Full Stack Developer & Team Lead`,
-        type: "image/jpeg",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Full Stack Developer & Team Lead`,
     description:
       "Full Stack Developer & Team Lead | MERN, Next.js, AWS, Docker | 10+ Live Platforms | Gurgaon, India.",
-    images: [`${siteConfig.siteUrl}/og-image.jpg`],
   },
   robots: {
     index: true,
@@ -117,26 +92,17 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-screen bg-dark-bg font-sans text-dark-ink antialiased selection:bg-brand/25 selection:text-dark-ink">
+    <html lang="en" className={archivo.variable}>
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-gold selection:text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <Preloader />
-            <Cursor />
-            <ScrollProgress />
-            <Navbar />
-            {children}
-            <Footer />
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        <SmoothScrollProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

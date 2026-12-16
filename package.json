@@ -2,13 +2,14 @@
   "name": "kawaldeep-singh-portfolio-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "Variant 2 (Microsoft-inspired Solid Accent Theme) personal portfolio of Kawaldeep Singh — Full Stack Developer & Team Lead.",
+  "description": "Personal portfolio of Kawaldeep Singh, full stack developer and team lead.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/patch-next-swc.js"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

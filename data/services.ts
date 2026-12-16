@@ -74,7 +74,7 @@ export const services: ServiceItem[] = [
 export const freelancePerks = [
   {
     title: "Direct Developer Access",
-    desc: "Work directly with the engineer building your product — no agency middlemen or communication delays.",
+    desc: "Work directly with the engineer building your product, with no agency in between.",
   },
   {
     title: "Agile & Fast Turnaround",

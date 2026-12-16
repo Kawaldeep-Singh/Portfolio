@@ -1,105 +1,49 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { ensureGsapRegistered } from "@/lib/gsap";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { MotionConfig } from "framer-motion";
 
-interface SmoothScrollContextValue {
-  scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
-}
+type ScrollTarget = string | number;
 
-const SmoothScrollContext = createContext<SmoothScrollContextValue>({
-  scrollTo: () => {},
-});
+const SmoothScrollContext = createContext<(target: ScrollTarget) => void>(() => {});
 
-/**
- * Initializes Lenis smooth scrolling, syncs it with GSAP ScrollTrigger,
- * and refreshes ScrollTrigger automatically when document height changes.
- */
+/** Lenis smooth scrolling plus a global "respect reduced motion" setting for Framer Motion. */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const { gsap, ScrollTrigger } = ensureGsapRegistered();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
+    lenisRef.current = lenis;
 
-    // Keep ScrollTrigger accurate after fonts, images, or dynamic sections settle
-    let refreshRaf = 0;
-    const scheduleRefresh = () => {
-      cancelAnimationFrame(refreshRaf);
-      refreshRaf = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
-    };
-
-    const resizeObserver = new ResizeObserver(scheduleRefresh);
-    resizeObserver.observe(document.body);
-    window.addEventListener("load", scheduleRefresh);
-
-    const lateRefreshTimer = setTimeout(scheduleRefresh, 1500);
-
-    if (reducedMotion) {
-      lenisRef.current = null;
-      return () => {
-        cancelAnimationFrame(refreshRaf);
-        clearTimeout(lateRefreshTimer);
-        resizeObserver.disconnect();
-        window.removeEventListener("load", scheduleRefresh);
-      };
-    }
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5,
+    let raf = requestAnimationFrame(function tick(time) {
+      lenis.raf(time);
+      raf = requestAnimationFrame(tick);
     });
 
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     return () => {
-      cancelAnimationFrame(refreshRaf);
-      clearTimeout(lateRefreshTimer);
-      resizeObserver.disconnect();
-      window.removeEventListener("load", scheduleRefresh);
-      gsap.ticker.remove(tick);
+      cancelAnimationFrame(raf);
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, []);
 
-  const scrollTo = (target: string | number | HTMLElement, offset = -72) => {
+  const scrollTo = useCallback((target: ScrollTarget) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset });
-      return;
-    }
-
-    if (typeof target === "string") {
-      const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      lenisRef.current.scrollTo(target, { duration: 1.4, force: true });
     } else if (typeof target === "number") {
-      window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
+      window.scrollTo({ top: target });
     } else {
-      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      document.querySelector(target)?.scrollIntoView();
     }
-  };
+  }, []);
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
-      {children}
+    <SmoothScrollContext.Provider value={scrollTo}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </SmoothScrollContext.Provider>
   );
 }
 
-export function useSmoothScroll() {
-  return useContext(SmoothScrollContext);
-}
+export const useScrollTo = () => useContext(SmoothScrollContext);

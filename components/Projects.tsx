@@ -1,194 +1,115 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Layers } from "lucide-react";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import { projects, type ProjectItem } from "@/data/projects";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { MagneticButton } from "@/components/MagneticButton";
-import { BrandMark } from "@/components/BrandMark";
+import { RevealImage, RiseText, Settle } from "@/components/Motion";
+import { cn } from "@/lib/utils";
 
-const CARD_ACCENTS = [
-  { badge: "bg-brand/15 text-brand", hover: "hover:border-brand/60 hover:shadow-brand-glow" },
-  { badge: "bg-accent-amber/15 text-accent-amber", hover: "hover:border-accent-amber/60 hover:shadow-amber-glow" },
-  { badge: "bg-accent-emerald/15 text-accent-emerald", hover: "hover:border-accent-emerald/60 hover:shadow-emerald-glow" },
-  { badge: "bg-brand/15 text-brand", hover: "hover:border-brand/60 hover:shadow-brand-glow" },
-];
+/** Projects with a real screenshot get the large treatment, the rest are listed below. */
+const hasShot = (p: ProjectItem) => p.image.includes("/shots/");
+const [lead, ...featured] = projects.filter(hasShot);
+const others = projects.filter((p) => !hasShot(p));
 
-function ProjectCard({
-  project,
-  index,
-  featured = false,
-  reducedMotion,
-}: {
-  project: ProjectItem;
-  index: number;
-  featured?: boolean;
-  reducedMotion: boolean;
-}) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rx = -((e.clientY - rect.top) / rect.height - 0.5) * 5;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
-    setTilt({ x: rx, y: ry });
-  };
-
+function VisitLine({ project }: { project: ProjectItem }) {
   return (
-    <motion.article
-      initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25) }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-      data-cursor="hover"
-      style={{ perspective: "1200px" }}
-      className={featured ? "md:col-span-2 lg:col-span-3" : ""}
-    >
-      <div
-        style={{
-          transform: reducedMotion
-            ? undefined
-            : `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-        }}
-        className={`group flex h-full flex-col justify-between rounded-2xl border border-dark-border bg-dark-surface p-4 shadow-card-dark transition-[transform,border-color,box-shadow] duration-200 ease-out sm:p-5 ${accent.hover} ${
-          featured ? "border-brand/40" : ""
-        }`}
-      >
-        <div>
-          {/* Top Metadata Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dark-border pb-3">
-            <div className="flex items-center gap-2">
-              <span
-                className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[10px] font-bold ${accent.badge}`}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="rounded-full border border-dark-border bg-dark-bg px-2.5 py-0.5 font-mono text-[10px] font-medium text-dark-muted">
-                {project.category}
-              </span>
-            </div>
-
-            {project.isLive && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-accent-emerald/35 bg-accent-emerald/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent-emerald">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-emerald" />
-                Live
-              </span>
-            )}
-          </div>
-
-          {/* Title & Description */}
-          <div className={`mt-4 ${featured ? "grid gap-5 lg:grid-cols-12 lg:items-start" : "space-y-3"}`}>
-            <div className={featured ? "space-y-2.5 lg:col-span-7" : "space-y-2"}>
-              <div>
-                <h3 className="font-display text-lg font-bold text-dark-ink transition-colors group-hover:text-brand-bright sm:text-xl">
-                  {project.title}
-                </h3>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-amber">
-                  {project.tagline}
-                </p>
-              </div>
-              <p className="text-xs leading-relaxed text-dark-muted sm:text-sm">
-                {project.description}
-              </p>
-            </div>
-
-            <div className={featured ? "lg:col-span-5" : ""}>
-              <ul className="space-y-1.5 rounded-xl border border-dark-border bg-dark-bg p-3">
-                {project.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-[11px] leading-relaxed text-dark-ink sm:text-xs"
-                  >
-                    <Layers className="mt-0.5 h-3 w-3 shrink-0 text-brand-bright" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer: Tech Chips + Visit Site */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dark-border pt-4">
-          <div className="flex flex-wrap gap-1">
-            {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded border border-dark-border bg-dark-bg px-2 py-0.5 font-mono text-[10px] font-medium text-dark-ink"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <MagneticButton
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="gap-1 rounded-full bg-brand px-3.5 py-1.5 text-[11px] font-semibold text-white shadow-brand-glow transition hover:bg-brand-deep"
-          >
-            <span>Visit Site</span>
-            <ExternalLink className="h-3 w-3" />
-          </MagneticButton>
-        </div>
-      </div>
-    </motion.article>
+    <span className="inline-flex items-center gap-1.5 font-semibold text-gold">
+      {host(project.liveUrl)}
+      <ArrowUpRight
+        aria-hidden="true"
+        className="h-5 w-5 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </span>
   );
 }
 
-/**
- * Section 5 (Dark Obsidian): Bento Projects showcase aligned to `w-[88%] max-w-7xl mx-auto`
- * with rich solid accents and zero images.
- */
-export function Projects() {
-  const reducedMotion = useReducedMotion();
-
+function Shot({ project, sizes }: { project: ProjectItem; sizes: string }) {
   return (
-    <section
-      id="projects"
-      className="bg-dot-pattern-dark relative overflow-hidden bg-dark-bg py-20 text-dark-ink sm:py-24"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-1/4 h-80 w-80 rounded-full bg-brand/10 blur-[140px]"
-      />
+    <RevealImage
+      src={project.image}
+      alt={`Home page of ${project.title}`}
+      sizes={sizes}
+      className="aspect-[16/10]"
+      imageClassName="object-top"
+    />
+  );
+}
 
-      <div className="relative z-10 mx-auto w-[88%] max-w-7xl">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-3">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-dark-border bg-dark-surface px-3.5 py-1 shadow-card-dark">
-              <BrandMark size="sm" />
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-brand-bright">
-                04 // Selected Work
-              </p>
-            </div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-dark-ink sm:text-5xl">
-              Featured <span className="text-brand-bright">Projects</span>
-            </h2>
+export function Projects() {
+  return (
+    <section id="projects" className="bg-pine-deep py-section text-white">
+      <div className="wrap">
+        <RiseText text="Selected work, live on the web" className="wide max-w-[14ch] text-display" />
+
+        <a
+          href={lead.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-block grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-14"
+        >
+          <div className="lg:col-span-8">
+            <Shot project={lead} sizes="(max-width: 1024px) 100vw, 66vw" />
           </div>
+          <Settle className="lg:col-span-4">
+            <h3 className="wide text-title">{lead.title}</h3>
+            <p className="mt-4 text-pine-soft">{lead.description}</p>
+            <p className="mt-4 text-pine-soft">{lead.techStack.join(", ")}</p>
+            <p className="mt-6">
+              <VisitLine project={lead} />
+            </p>
+          </Settle>
+        </a>
 
-          <p className="flex items-center gap-2 font-mono text-xs text-dark-muted">
-            <span>{projects.length} Production Platforms Shipped</span>
-            <ArrowUpRight className="h-4 w-4 text-accent-amber" />
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              featured={index === 0}
-              reducedMotion={reducedMotion}
-            />
+        {/* Two independent columns, the second one starting lower. */}
+        <div className="mt-block grid gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-16">
+          {[0, 1].map((column) => (
+            <div key={column} className={cn("flex flex-col gap-16 md:gap-24", column === 1 && "md:pt-40")}>
+              {featured
+                .filter((_, i) => i % 2 === column)
+                .map((project) => (
+                  <a
+                    key={project.id}
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    <Shot project={project} sizes="(max-width: 768px) 100vw, 50vw" />
+                    <Settle className="mt-7">
+                      <h3 className="wide text-title">{project.title}</h3>
+                      <p className="mt-3 max-w-[52ch] text-pine-soft">{project.description}</p>
+                      <p className="mt-5">
+                        <VisitLine project={project} />
+                      </p>
+                    </Settle>
+                  </a>
+                ))}
+            </div>
           ))}
         </div>
+
+        <h3 className="wide mt-section text-title">More projects</h3>
+        <ul className="mt-8 border-b border-pine-line">
+          {others.map((project) => (
+            <li key={project.id} className="border-t border-pine-line">
+              <Settle className="grid gap-x-10 gap-y-1.5 py-6 md:grid-cols-12">
+                <h4 className="text-xl font-semibold md:col-span-5">{project.title}</h4>
+                <p className="text-pine-soft md:col-span-4">{project.tagline}</p>
+                <p className="text-pine-soft md:col-span-3">
+                  {project.isLive ? (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex">
+                      <VisitLine project={project} />
+                    </a>
+                  ) : (
+                    project.techStack.join(", ")
+                  )}
+                </p>
+              </Settle>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

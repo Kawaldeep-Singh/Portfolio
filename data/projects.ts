@@ -24,7 +24,7 @@ export const projects: ProjectItem[] = [
     tagline: "Large-Scale Real Estate Marketplace",
     description:
       "End-to-end real estate marketplace engineered for high-volume property discovery, verified owner listings, multi-role RBAC dashboards, high-throughput MongoDB aggregation search, and scalable AWS cloud infrastructure.",
-    image: "/projects/propertydekho247.png",
+    image: "/projects/shots/propertydekho247.jpg",
     techStack: [
       "React",
       "Next.js",
@@ -51,7 +51,7 @@ export const projects: ProjectItem[] = [
     tagline: "Internet Leased Line & Enterprise Connectivity",
     description:
       "Enterprise telecom portal providing symmetric internet bandwidth, multi-tier corporate leased line infrastructure, and real-time connectivity inquiry management across Delhi NCR.",
-    image: "/projects/amitel.png",
+    image: "/projects/shots/amitel.jpg",
     techStack: ["Next.js", "React", "Node.js", "Tailwind CSS", "REST APIs"],
     liveUrl: "https://amitel.in",
     isLive: true,
@@ -69,7 +69,7 @@ export const projects: ProjectItem[] = [
     tagline: "Luxury Property & Commercial Real Estate Advisory",
     description:
       "Premium real estate portal showcasing high-value residential, commercial, and retail property portfolios in Gurgaon with interactive floor plans and verified inquiry captures.",
-    image: "/projects/whiteluxerealestate.png",
+    image: "/projects/shots/whiteluxerealestate.jpg",
     techStack: ["Next.js", "React", "Node.js", "Tailwind CSS"],
     liveUrl: "https://www.whiteluxerealestate.com",
     isLive: true,
@@ -87,7 +87,7 @@ export const projects: ProjectItem[] = [
     tagline: "ISP Growth Solutions & Broadband Networks",
     description:
       "Scalable digital platform empowering Internet Service Providers with FTTH infrastructure deployment, NOC management integrations, and high-performance bandwidth scaling solutions.",
-    image: "/projects/telewire.png",
+    image: "/projects/shots/telewire.jpg",
     techStack: ["React", "Next.js", "Node.js", "Tailwind CSS"],
     liveUrl: "https://telewire.in",
     isLive: true,
@@ -105,7 +105,7 @@ export const projects: ProjectItem[] = [
     tagline: "Human Resources, HRMS & Payroll Solutions",
     description:
       "Enterprise HR solutions portal featuring automated payroll processing workflows, candidate lifecycle tracking, and corporate workforce management integrations.",
-    image: "/projects/hrcore.png",
+    image: "/projects/shots/hrcore.jpg",
     techStack: ["React", "Node.js", "Express", "MongoDB", "REST APIs"],
     liveUrl: "https://hrcore.in",
     isLive: true,
@@ -120,19 +120,58 @@ export const projects: ProjectItem[] = [
   {
     id: "turban-digital-studio",
     title: "Turban Digital Studio",
-    tagline: "Digital Marketing Platform with CMS",
+    tagline: "Digital Marketing Agency, Gurgaon",
     description:
-      "High-converting digital agency platform featuring a custom content management system, dynamic portfolio showcase, and automated lead capture pipelines.",
-    image: "/projects/turban-digital-studio.png",
-    techStack: ["React", "Node.js", "MongoDB"],
-    liveUrl: "https://turbandigitalstudio.com",
+      "Website for a Gurgaon digital marketing agency, presenting its SEO, paid ads, web and app development services, with pricing, team pages and a growth plan enquiry flow.",
+    image: "/projects/shots/turban-digital-studio.jpg",
+    techStack: ["Next.js", "React", "Node.js", "MongoDB"],
+    liveUrl: "https://www.turbandigitalstudio.in",
     isLive: true,
-    category: "Agency & CMS",
-    group: "edtech",
-    highlights: [
-      "Custom CMS for services, case studies & blogs",
-      "Automated lead capture and campaign tracking",
-    ],
+    category: "Digital Marketing Agency",
+    group: "enterprise",
+    highlights: ["Service, pricing and team pages", "Growth plan enquiry flow"],
+  },
+  {
+    id: "leadsgrow",
+    title: "LeadsGrow",
+    tagline: "Digital Marketing & Lead Generation Agency",
+    description:
+      "Agency website covering digital marketing, web and app development, and lead generation, with a filterable service catalogue, careers section and consultation enquiries.",
+    image: "/projects/shots/leadsgrow.jpg",
+    techStack: ["Next.js", "React"],
+    liveUrl: "https://www.leadsgrow.in",
+    isLive: true,
+    category: "Digital Marketing Agency",
+    group: "enterprise",
+    highlights: ["Filterable service catalogue", "Careers section and consultation enquiries"],
+  },
+  {
+    id: "clear-span-event",
+    title: "Clear Span",
+    tagline: "German Marquees & Event Infrastructure",
+    description:
+      "Website for an event infrastructure company that hires out German marquees and pagodas, with structure and project showcases, furniture and washroom ranges, and quote requests.",
+    image: "/projects/shots/clear-span-event.jpg",
+    techStack: ["Next.js", "React", "Vercel"],
+    liveUrl: "https://clear-span-event.vercel.app",
+    isLive: true,
+    category: "Events & Infrastructure",
+    group: "enterprise",
+    highlights: ["Structure and project showcases", "Quote requests"],
+  },
+  {
+    id: "amifresh",
+    title: "AmiFresh",
+    tagline: "Online Spice Store",
+    description:
+      "Online store for an Indian spice brand, with a product catalogue, cart and customer accounts, built on WordPress and WooCommerce.",
+    image: "/projects/shots/amifresh.jpg",
+    techStack: ["WordPress", "WooCommerce", "Elementor"],
+    liveUrl: "https://amifresh.in",
+    isLive: true,
+    category: "E-commerce",
+    group: "enterprise",
+    highlights: ["Product catalogue and cart", "Customer accounts"],
   },
   {
     id: "gls-avenue-81",
@@ -143,7 +182,8 @@ export const projects: ProjectItem[] = [
     image: "/projects/gls-avenue-81.png",
     techStack: ["Next.js", "Node.js", "MongoDB"],
     liveUrl: "https://glsavenue81.com",
-    isLive: true,
+    // Checked 16 Dec 2026: this address no longer serves the site. Set back to true to show the link.
+    isLive: false,
     category: "Real Estate / SEO",
     group: "proptech",
     highlights: [
@@ -157,7 +197,7 @@ export const projects: ProjectItem[] = [
     tagline: "Interactive English Learning Platform",
     description:
       "Structured language learning web application offering modular courses, authenticated student accounts, and real-time lesson progress tracking.",
-    image: "/projects/speakfluent.png",
+    image: "/projects/shots/speakfluent.jpg",
     techStack: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://speakfluent.in",
     isLive: true,
@@ -177,7 +217,8 @@ export const projects: ProjectItem[] = [
     image: "/projects/vastu-rentals.png",
     techStack: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://vasturentals.com",
-    isLive: true,
+    // Checked 16 Dec 2026: this address no longer serves the site. Set back to true to show the link.
+    isLive: false,
     category: "Rental Marketplace",
     group: "proptech",
     highlights: [
@@ -194,7 +235,8 @@ export const projects: ProjectItem[] = [
     image: "/projects/ddjay-jhajjar.png",
     techStack: ["React", "Node.js", "MongoDB", "Vercel"],
     liveUrl: "https://shreekrishnaheritage.vercel.app",
-    isLive: true,
+    // Checked 16 Dec 2026: this address no longer serves the site. Set back to true to show the link.
+    isLive: false,
     category: "Real Estate / Vercel",
     group: "proptech",
     highlights: [

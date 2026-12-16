@@ -1,56 +1,40 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./data/**/*.{js,ts,jsx,tsx,mdx}",
-    "./hooks/**/*.{js,ts,jsx,tsx,mdx}",
-    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      screens: {
+        // Text beside the 3D model. BlockWorld switches its camera at the same point.
+        side: { raw: "(min-width: 768px) and (min-aspect-ratio: 19/20)" },
+      },
       colors: {
-        brand: "#DF0E0E",
-        "brand-deep": "#B50707",
-        "brand-bright": "#DF0E0E",
-        "brand-tint": "#FFF8F8",
-        "accent-navy": "#0C31AC",
-        "accent-emerald": "#10B981",
-        "accent-amber": "#FFB300",
-        "dark-bg": "#0C1020",
-        "dark-surface": "#141A2E",
-        "dark-border": "#232B42",
-        "dark-ink": "#FFFFFF",
-        "dark-muted": "#94A3B8",
-        "light-bg": "#F6F8FB",
-        "light-surface": "#FFFFFF",
-        "light-border": "#E1E6EE",
-        "light-ink": "#0C1020",
-        "light-muted": "#757F95",
+        paper: "#E6EBE9",
+        sheet: "#F8FAF9",
+        ink: "#10201C",
+        "ink-soft": "#465A54",
+        line: "#C9D3CF",
+        pine: "#0E5A48",
+        "pine-deep": "#0A2F27",
+        "pine-line": "#1F4A40",
+        "pine-soft": "#A9C4BB",
+        gold: "#F5B335",
+        danger: "#A3271B",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
-      boxShadow: {
-        "brand-glow": "0 12px 32px rgba(223, 14, 14, 0.24)",
-        "brand-glow-lg": "0 20px 48px rgba(223, 14, 14, 0.3)",
-        "emerald-glow": "0 12px 32px rgba(16, 185, 129, 0.2)",
-        "amber-glow": "0 12px 32px rgba(255, 179, 0, 0.2)",
-        "navy-glow": "0 12px 32px rgba(12, 49, 172, 0.2)",
-        "card-soft": "0 6px 24px rgba(12, 16, 32, 0.06)",
-        "card-dark": "0 8px 30px rgba(0, 0, 0, 0.42)",
+      fontSize: {
+        display: ["clamp(2.25rem, 5.2vw, 5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
+        title: ["clamp(1.5rem, 2.4vw, 2.25rem)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
+        lead: ["clamp(1.125rem, 1.35vw, 1.375rem)", { lineHeight: "1.5" }],
       },
-      animation: {
-        float: "float 6s ease-in-out infinite",
+      spacing: {
+        section: "clamp(6rem, 13vw, 12rem)",
+        block: "clamp(3.5rem, 7vw, 6.5rem)",
       },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
     },
   },

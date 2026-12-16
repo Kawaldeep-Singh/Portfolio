@@ -2,55 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-brand: #DF0E0E;
-  --color-brand-deep: #B50707;
-  --color-accent-navy: #0C31AC;
-  --color-accent-emerald: #10B981;
-  --color-accent-amber: #FFB300;
-  --color-dark-bg: #0C1020;
-  --color-dark-ink: #FFFFFF;
+@layer base {
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f5b335;
+    outline-offset: 3px;
+  }
 }
 
-body {
-  background-color: #0C1020;
-  color: #FFFFFF;
-  overflow-x: clip;
+@layer components {
+  /* Page gutter shared by every section. */
+  .wrap {
+    @apply mx-auto w-full max-w-[1560px] px-5 sm:px-10 lg:px-16;
+  }
+
+  /* Archivo's width axis: expanded for headings, normal for text. */
+  .wide {
+    font-stretch: 120%;
+    font-weight: 620;
+    text-wrap: balance;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-md px-6 text-base font-semibold transition-colors duration-200;
+  }
+  .btn-pine {
+    @apply btn bg-pine text-white hover:bg-pine-deep;
+  }
+  .btn-line {
+    @apply btn border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-white;
+  }
+
+  /* Underline that redraws itself on hover. */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link:hover {
+    background-size: 0 1px;
+    background-position: 100% 100%;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-[#8A9C95] bg-white px-4 py-3 text-base text-ink transition-colors placeholder:text-[#66786F] hover:border-ink focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/30;
+  }
 }
 
-/* Subtle architectural dot patterns using solid SVG dots (amitel.in crimson & midnight tones) */
-.bg-dot-pattern-dark {
-  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%23DF0E0E' fill-opacity='0.16'/%3E%3C/svg%3E");
-}
-
-.bg-dot-pattern-light {
-  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%230C1020' fill-opacity='0.12'/%3E%3C/svg%3E");
-}
-
-/* Hide scrollbars on horizontal pill bars */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Solid Crimson Red scrollbar matching amitel.in */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0C1020;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: var(--color-brand);
-  border-radius: 9999px;
-}
-
-/* Respect prefers-reduced-motion globally */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
