@@ -39,7 +39,7 @@ const WIDE: Shot[] = [
 ];
 const TALL: Shot[] = [
   { azimuth: rad(45), elevation: rad(30), distance: 118, lookY: 1.5, x: 0, y: -0.16 },
-  { azimuth: rad(36), elevation: rad(27), distance: 92, lookY: 4.6, x: 0, y: -0.24 },
+  { azimuth: rad(36), elevation: rad(27), distance: 97, lookY: 4.6, x: 0, y: -0.265 },
   { azimuth: rad(14), elevation: rad(50), distance: 152, lookY: 0, x: 0, y: -0.2 },
 ];
 
